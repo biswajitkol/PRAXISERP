@@ -1,0 +1,1385 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Praxis ERP</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+{% raw %}
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:'Inter',system-ui,sans-serif;color:#1B2430;background:#F4F5F7}
+:root{--ink:#1B2430;--mut:#5B6675;--line:#E3E6EB;--acc:#1F5FBF}
+a{color:var(--acc)}
+button,input,select,textarea{font-family:inherit;font-size:14px}
+.shell{display:flex;flex-wrap:wrap;min-height:100vh}
+.side{flex:1 1 240px;max-width:240px;background:#16233B;color:#fff;padding:22px 14px;display:flex;flex-direction:column;gap:4px}
+.side .logo{font-size:20px;font-weight:700;padding:0 12px 18px}
+.side a{display:flex;justify-content:space-between;align-items:center;padding:11px 12px;border-radius:8px;text-decoration:none;font-size:14px;font-weight:500;color:#B8C2D3}
+.side a.on{background:var(--acc);color:#fff}
+.side a:hover{color:#fff}
+.side h4{margin:18px 12px 6px;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#7E8BA3;font-weight:600}
+.side .badge{background:#B45309;color:#fff;border-radius:999px;font-size:12px;padding:1px 8px}
+.side .who{margin-top:auto;padding:14px 12px 0;border-top:1px solid #2B3A57;font-size:13px;color:#B8C2D3}
+.side .who b{color:#fff;display:block}
+.side .who button{margin-top:8px;background:none;border:1px solid #3A4B6B;color:#B8C2D3;border-radius:6px;padding:6px 10px;cursor:pointer}
+.main{flex:999 1 560px;min-width:0;padding:24px 28px}
+.head{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:16px}
+.head h1{margin:0;font-size:24px;font-weight:700}
+.sub{font-size:13px;color:var(--mut);margin:4px 0 0}
+.btn{min-height:44px;padding:0 18px;border-radius:8px;border:1px solid #D3D8E0;background:#fff;font-weight:600;cursor:pointer;color:var(--ink)}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:#fff}
+.btn.neg{color:#B91C1C}
+.btn.sm{min-height:36px;padding:0 12px;font-size:13px;border-radius:6px}
+.btn:disabled{opacity:.5;cursor:default}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px 20px;min-width:0}
+.card h3{margin:0 0 12px;font-size:16px;font-weight:600}
+.card h3 small{font-weight:400;font-size:12px;color:var(--mut);margin-left:8px}
+.row{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:16px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px;margin-bottom:16px}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px}
+.kpi.warn{background:#FEF3C7}
+a.kpi{display:block;color:inherit;text-decoration:none;cursor:pointer;transition:box-shadow .15s,border-color .15s}
+a.kpi:hover,a.kpi:focus-visible{border-color:#c8102e;box-shadow:0 2px 10px rgba(0,0,0,.08)}
+.kpi .n{font-size:13px;font-weight:500;color:var(--mut)}
+.kpi.warn .n,.kpi.warn .t{color:#92400E}
+.kpi .v{font-size:28px;font-weight:700;line-height:1.15;margin:8px 0}
+.kpi .t{font-size:12px;color:var(--mut)}
+.bars{height:210px;display:flex;align-items:flex-end;gap:12px}
+.bar{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:6px;font-size:12px}
+.bar i{display:block;width:100%;max-width:56px;background:var(--acc);border-radius:6px 6px 0 0}
+.bar span{color:var(--mut)}
+.st{margin-bottom:12px;font-size:13px}
+.st div{display:flex;justify-content:space-between;margin-bottom:5px}
+.st u{display:block;height:8px;background:#EDF0F4;border-radius:4px;text-decoration:none}
+.st u b{display:block;height:8px;border-radius:4px}
+.tw{overflow-x:auto}
+.tr{display:grid;gap:12px;align-items:center;padding:11px 0;border-bottom:1px solid #EDF0F4;font-size:13px;min-width:640px}
+.tr.h{font-size:12px;font-weight:600;color:var(--mut);border-bottom:1px solid var(--line)}
+.tr small{display:block;color:var(--mut);font-size:12px}
+.tr a{font-weight:600;color:var(--ink);text-decoration:none}
+.c5{grid-template-columns:130px 1fr 1.6fr 100px 160px}
+.c6{grid-template-columns:130px 1fr 1.5fr 120px 110px 100px}
+.c4{grid-template-columns:2fr 1fr 70px 100px}
+.q7{grid-template-columns:1.5fr 1.2fr 100px 110px 1.8fr 110px 80px}
+.q8{grid-template-columns:120px 1.4fr 100px 1.2fr 1.6fr 110px 90px 100px}
+.p6{grid-template-columns:2.4fr 70px 110px 70px 120px}
+.pl{display:grid;grid-template-columns:1.4fr 2fr 80px 110px 80px 36px;gap:8px;margin-bottom:10px;align-items:center}
+.pl input{border:1px solid #D3D8E0;border-radius:8px;padding:10px;min-height:44px;width:100%}
+.tot{max-width:340px;margin-left:auto;font-size:14px}
+.tot div{display:flex;justify-content:space-between;padding:4px 0}
+.s3{grid-template-columns:2fr 1fr 1fr}
+.i6{grid-template-columns:140px 1.6fr 1fr 1fr 80px 110px}
+.o7{grid-template-columns:130px 1.4fr 110px 110px 150px 110px 100px}
+.k6{grid-template-columns:2fr 1.2fr 130px 110px 120px}
+.n6{grid-template-columns:130px 1.4fr 1.1fr 110px 150px 1fr}
+.d8{grid-template-columns:34px 120px 150px 1.4fr 110px 120px 130px 1.6fr}
+.lnb{margin-bottom:12px}
+.ln{display:grid;grid-template-columns:150px 3fr 80px 120px 36px;gap:10px;margin-bottom:6px;align-items:center}
+.ln select{border:1px solid #D3D8E0;border-radius:8px;padding:10px 8px;min-height:44px;background:#fff;width:100%}
+.lnx{display:flex;flex-wrap:wrap;gap:14px;align-items:center;font-size:13px;color:#5B6675;margin:0 0 4px 160px}
+.lnx input[type=date]{border:1px solid #D3D8E0;border-radius:8px;padding:6px 10px;min-height:36px}
+.tag{display:inline-block;margin-top:3px;padding:2px 8px;border-radius:999px;background:#E0F2FE;color:#075985;font-size:11px;font-weight:600}
+.s6{grid-template-columns:2fr 1.2fr 110px 120px 120px 130px}
+.ln input{border:1px solid #D3D8E0;border-radius:8px;padding:10px 12px;min-height:44px;min-width:0;width:100%}
+.file{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:10px 0;border-top:1px solid #EDF0F4;font-size:13px}
+.li{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-top:1px solid #EDF0F4;font-size:13px}
+.empty{font-size:13px;color:var(--mut);padding:10px 0}
+.pill{display:inline-block;padding:4px 12px;border-radius:999px;font-size:12px;font-weight:600;white-space:nowrap}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.chip{padding:8px 14px;border-radius:999px;border:1px solid #D3D8E0;background:#fff;font-size:13px;font-weight:500;cursor:pointer;min-height:40px}
+.chip.on{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:600}
+.flow{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.flow span{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:999px;font-size:13px;font-weight:600}
+.flow i{width:8px;height:8px;border-radius:50%;display:inline-block}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px 24px;font-size:14px}
+.grid2 small{display:block;font-size:12px;color:var(--mut);margin-bottom:3px}
+.fld{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}
+.fld label{font-size:12px;color:var(--mut);font-weight:500}
+.fld input,.fld select,.fld textarea{border:1px solid #D3D8E0;border-radius:8px;padding:10px 12px;min-height:44px;background:#fff;width:100%}
+.irow{display:grid;grid-template-columns:2fr 80px 110px 36px;gap:10px;margin-bottom:10px;align-items:center}
+.irow input{border:1px solid #D3D8E0;border-radius:8px;padding:10px 12px;min-height:44px;min-width:0;width:100%}
+.err{background:#FEE2E2;color:#991B1B;border-radius:8px;padding:10px 14px;font-size:13px;margin-bottom:14px}
+.toast{position:fixed;right:20px;bottom:20px;background:#166534;color:#fff;padding:12px 18px;border-radius:8px;font-size:14px;font-weight:500;z-index:9}
+.acard{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:12px;max-width:520px}
+.acard .m{display:flex;justify-content:space-between;font-size:12px;color:var(--mut)}
+.acard .w{font-size:16px;font-weight:600;margin:6px 0 4px}
+.acard .a{font-size:18px;font-weight:700;margin:8px 0}
+.acard .b{display:flex;gap:10px}
+.acard .b button{flex:1}
+@media(max-width:820px){.side{max-width:none;flex-basis:100%;flex-direction:row;flex-wrap:wrap;padding:12px}.side .logo{padding:0 12px 0 0}.side h4,.side .who{display:none}.main{padding:16px}}
+</style>
+{% endraw %}
+</head>
+<body>
+<div class="shell">
+<nav class="side" id="side" aria-label="Main menu"></nav>
+<main class="main" id="view"><p class="sub">Loading...</p></main>
+</div>
+<script>window.PRAXIS_CSRF = "{{ csrf_token }}";</script>
+{% raw %}
+<script>
+(function () {
+	"use strict";
+	var CSRF = window.PRAXIS_CSRF;
+	var INDIA = {"Andaman and Nicobar Islands":["Campbell Bay","Car Nicobar","Diglipur","Mayabunder","Port Blair","Rangat"],"Andhra Pradesh":["Adoni","Amaravati","Anantapur","Bhimavaram","Chirala","Chittoor","Dharmavaram","Eluru","Gudivada","Guntur","Hindupur","Kadapa","Kakinada","Kurnool","Machilipatnam","Madanapalle","Markapur","Nandyal","Narasaraopet","Narsapur","Nellore","Ongole","Palakollu","Proddatur","Puttur","Rajahmundry","Rayachoti","Samalkot","Srikakulam","Srikalahasti","Tadepalligudem","Tenali","Tirupati","Tuni","Vijayawada","Visakhapatnam","Vizianagaram"],"Arunachal Pradesh":["Along","Bomdila","Changlang","Daporijo","Itanagar","Khonsa","Naharlagun","Namsai","Pasighat","Roing","Tawang","Tezu","Ziro"],"Assam":["Barpeta","Bongaigaon","Dhemaji","Dhubri","Dibrugarh","Digboi","Diphu","Duliajan","Goalpara","Golaghat","Guwahati","Haflong","Hailakandi","Hojai","Jorhat","Karimganj","Kokrajhar","Lanka","Mangaldoi","Margherita","Nagaon","Nalbari","North Lakhimpur","Silchar","Sivasagar","Sonitpur","Tezpur","Tinsukia"],"Bihar":["Araria","Arrah","Aurangabad","Bagaha","Barh","Begusarai","Bettiah","Bhagalpur","Bihar Sharif","Bodh Gaya","Buxar","Chhapra","Danapur","Darbhanga","Dehri","Forbesganj","Gaya","Gopalganj","Hajipur","Jamalpur","Jehanabad","Katihar","Khagaria","Kishanganj","Lakhisarai","Madhubani","Masaurhi","Mokama","Motihari","Munger","Muzaffarpur","Nalanda","Nawada","Patna","Phulwari Sharif","Purnia","Rajgir","Saharsa","Samastipur","Sasaram","Sheikhpura","Sitamarhi","Siwan","Supaul"],"Chandigarh":["Chandigarh"],"Chhattisgarh":["Ambikapur","Baikunthpur","Balod","Bemetara","Bhatapara","Bhilai","Bijapur","Bilaspur","Champa","Chirmiri","Dalli Rajhara","Dantewada","Dhamtari","Durg","Jagdalpur","Jashpur","Kanker","Kawardha","Kondagaon","Korba","Korea","Mahasamund","Mungeli","Naya Raipur","Raigarh","Raipur","Rajnandgaon","Tilda Neora"],"Dadra and Nagar Haveli and Daman and Diu":["Amli","Daman","Diu","Khanvel","Naroli","Silvassa"],"Delhi":["Chanakyapuri","Civil Lines","Connaught Place","Delhi","Dwarka","Janakpuri","Karol Bagh","Lajpat Nagar","Laxmi Nagar","Mayur Vihar","Mehrauli","Najafgarh","Narela","Nehru Place","New Delhi","Okhla","Paharganj","Pitampura","Preet Vihar","Punjabi Bagh","Rajouri Garden","Rohini","Sadar Bazar","Saket","Shahdara","Vasant Kunj"],"Goa":["Anjuna","Bicholim","Calangute","Canacona","Candolim","Cuncolim","Curchorem","Mapusa","Margao","Old Goa","Panaji","Pernem","Ponda","Quepem","Sanguem","Sanquelim","Valpoi","Vasco da Gama"],"Gujarat":["Ahmedabad","Amreli","Anand","Ankleshwar","Bardoli","Bharuch","Bhavnagar","Bhuj","Borsad","Botad","Dabhoi","Dahod","Deesa","Dholka","Dhoraji","Dhrangadhra","Dwarka","Gandhidham","Gandhinagar","Godhra","Gondal","Halol","Himmatnagar","Jambusar","Jamnagar","Jetpur","Junagadh","Kadi","Kalol","Kandla","Kapadvanj","Keshod","Kheda","Limbdi","Lunawada","Mahuva","Mehsana","Modasa","Morbi","Mundra","Nadiad","Navlakhi","Navsari","Padra","Palanpur","Palitana","Patan","Petlad","Porbandar","Rajkot","Sanand","Savli","Sidhpur","Somnath","Surat","Surendranagar","Umreth","Unjha","Upleta","Vadodara","Valsad","Vapi","Veraval","Visnagar","Vyara","Wadhwan"],"Haryana":["Ambala","Bahadurgarh","Bawal","Bhiwani","Charkhi Dadri","Dharuhera","Ellenabad","Faridabad","Fatehabad","Gohana","Gurugram","Hansi","Hisar","Jind","Kaithal","Karnal","Kharkhoda","Kosli","Ladwa","Mahendragarh","Mandi Dabwali","Manesar","Narnaul","Narwana","Nuh","Palwal","Panchkula","Panipat","Pehowa","Pinjore","Pundri","Rewari","Rohtak","Samalkha","Shahabad","Sirsa","Sohna","Sonipat","Thanesar","Tohana","Yamunanagar"],"Himachal Pradesh":["Baddi","Bilaspur","Chamba","Dalhousie","Dharamshala","Hamirpur","Jawalamukhi","Kangra","Kasauli","Keylong","Kinnaur","Kullu","Manali","Mandi","Nahan","Nalagarh","Nurpur","Palampur","Paonta Sahib","Parwanoo","Rampur","Reckong Peo","Rohru","Shimla","Solan","Sundarnagar","Theog","Una","Yol"],"Jammu and Kashmir":["Akhnoor","Anantnag","Bandipore","Baramulla","Bhaderwah","Budgam","Doda","Ganderbal","Gulmarg","Handwara","Jammu","Kathua","Katra","Kishtwar","Kulgam","Kupwara","Pahalgam","Pulwama","Punch","Rajouri","Ramban","Reasi","Samba","Shopian","Sonamarg","Sopore","Srinagar","Udhampur","Vijaypur"],"Jharkhand":["Adityapur","Barhi","Bokaro Steel City","Chaibasa","Chas","Chatra","Chirkunda","Deoghar","Dhanbad","Dumka","Garhwa","Giridih","Godda","Gumla","Hazaribagh","Jamshedpur","Jamtara","Jhumri Telaiya","Kandra","Khunti","Koderma","Latehar","Lohardaga","Madhupur","Mango","Medininagar","Pakur","Phusro","Ramgarh","Ranchi","Sahibganj","Saunda","Seraikela","Simdega","Sindri"],"Karnataka":["Anekal","Athani","Bagalkot","Bailhongal","Ballari","Bangarapet","Bantwal","Belagavi","Bengaluru","Bhadravati","Bidar","Chikkaballapur","Chikkamagaluru","Chintamani","Chitradurga","Dandeli","Davanagere","Devanahalli","Dharwad","Doddaballapura","Electronic City","Gadag","Gangavati","Gokak","Hassan","Haveri","Hosapete","Hoskote","Hospet","Hubballi","Kalaburagi","Karwar","Kolar","Koppal","Kundapura","Kushalnagar","Madikeri","Mandya","Mangaluru","Manipal","Moodabidri","Mysuru","Nelamangala","Nipani","Puttur","Raichur","Ramanagara","Ranebennuru","Robertsonpet","Sagara","Sakleshpur","Shivamogga","Sirsi","Surathkal","Tumakuru","Udupi","Vijayapura","Whitefield","Yadgir","Yelahanka"],"Kerala":["Adoor","Alappuzha","Aluva","Angamaly","Attingal","Chalakudy","Changanassery","Cherthala","Ernakulam","Guruvayur","Idukki","Irinjalakuda","Kakkanad","Kalpetta","Kanhangad","Kannur","Kasaragod","Kattappana","Kayamkulam","Kochi","Kodungallur","Kollam","Kottayam","Koyilandy","Kozhikode","Kumarakom","Kunnamkulam","Kuthuparamba","Malappuram","Mananthavady","Manjeri","Mattannur","Munnar","Muvattupuzha","Nedumangad","Neyyattinkara","Nilambur","Palakkad","Pathanamthitta","Payyannur","Perinthalmanna","Perumbavoor","Ponnani","Sulthan Bathery","Taliparamba","Technopark","Thalassery","Thiruvalla","Thiruvananthapuram","Thodupuzha","Thrissur","Tirur","Tripunithura","Varkala","Vatakara","Wayanad"],"Ladakh":["Diskit","Drass","Kargil","Khaltse","Leh","Nubra","Zanskar"],"Lakshadweep":["Agatti","Amini","Andrott","Bitra","Chetlat","Kadmat","Kalpeni","Kavaratti","Kiltan","Minicoy"],"Madhya Pradesh":["Alirajpur","Anuppur","Ashoknagar","Badnagar","Balaghat","Barwani","Betul","Bhind","Bhopal","Bina","Burhanpur","Chhatarpur","Chhindwara","Damoh","Datia","Dewas","Dhar","Dindori","Guna","Gwalior","Harda","Hoshangabad","Indore","Itarsi","Jabalpur","Jhabua","Katni","Khajuraho","Khandwa","Khargone","Mahidpur","Maihar","Mandla","Mandsaur","Mhow","Morena","Multai","Murwara","Nagda","Narsinghpur","Neemuch","Omkareshwar","Orchha","Pachmarhi","Panna","Pithampur","Raisen","Rajgarh","Ratlam","Rewa","Sagar","Sanawad","Sanchi","Satna","Sehore","Sendhwa","Seoni","Shahdol","Shajapur","Shivpuri","Sidhi","Singrauli","Susner","Tikamgarh","Ujjain","Umaria","Vidisha"],"Maharashtra":["Achalpur","Ahmednagar","Akola","Alibag","Amalner","Ambarnath","Amravati","Aurangabad","Badlapur","Baramati","Barshi","Beed","Bhandara","Bhiwandi","Bhusawal","Boisar","Buldhana","Butibori","Chakan","Chalisgaon","Chandrapur","Chhatrapati Sambhajinagar","Chiplun","Dahanu","Dharashiv","Dhule","Dombivli","Gadchiroli","Gondia","Hinganghat","Hingoli","Ichalkaranji","Igatpuri","Jalgaon","Jalna","Jamner","Jejuri","Kalyan","Kamptee","Karad","Karjat","Katol","Khamgaon","Kharghar","Khopoli","Kolhapur","Kopargaon","Kudal","Latur","Lonavala","Mahabaleshwar","Mahad","Malegaon","Manmad","Mira Bhayandar","Miraj","Mumbai","Murbad","Nagpur","Nanded","Nandurbar","Nashik","Navi Mumbai","Osmanabad","Pachora","Palghar","Panchgani","Pandharpur","Panvel","Parbhani","Phaltan","Pimpri Chinchwad","Pune","Ramtek","Ranjangaon","Ratnagiri","Sangamner","Sangli","Satara","Sawantwadi","Shahada","Shirdi","Shirur","Sindhudurg","Solapur","Talegaon","Taloja","Tarapur","Thane","Trimbak","Udgir","Ulhasnagar","Vasai","Virar","Wada","Wardha","Washim","Yavatmal"],"Manipur":["Bishnupur","Chandel","Churachandpur","Imphal","Jiribam","Kakching","Lilong","Mayang Imphal","Moirang","Moreh","Nambol","Senapati","Tamenglong","Thoubal","Ukhrul"],"Meghalaya":["Ampati","Baghmara","Byrnihat","Cherrapunji","Jowai","Khliehriat","Mairang","Mawkyrwat","Mawlai","Nongpoh","Nongstoin","Resubelpara","Shillong","Tura","Williamnagar"],"Mizoram":["Aizawl","Bairabi","Champhai","Khawzawl","Kolasib","Lawngtlai","Lunglei","Mamit","Saiha","Saitual","Serchhip","Vairengte"],"Nagaland":["Changtongya","Chumukedima","Dimapur","Kiphire","Kohima","Longleng","Medziphema","Mokokchung","Mon","Peren","Phek","Tuensang","Tuli","Wokha","Zunheboto"],"Odisha":["Angul","Athagarh","Balangir","Balasore","Banki","Barbil","Bargarh","Baripada","Berhampur","Bhadrak","Bhawanipatna","Bhubaneswar","Brahmapur","Chhatrapur","Cuttack","Daitari","Deogarh","Dhenkanal","Gopalpur","Gunupur","Hinjilicut","Jajpur","Jaleswar","Jatni","Jeypore","Jharsuguda","Joda","Kalahandi","Kendrapara","Kendujhar","Keonjhar","Khurda","Konark","Koraput","Malkangiri","Nabarangpur","Nayagarh","Paradip","Phulbani","Pipili","Puri","Rairangpur","Rajgangpur","Rayagada","Rourkela","Sambalpur","Sonepur","Soro","Sunabeda","Sundargarh","Talcher","Titlagarh"],"Puducherry":["Ariyankuppam","Bahour","Karaikal","Mahe","Mannadipet","Nettapakkam","Ozhukarai","Puducherry","Villianur","Yanam"],"Punjab":["Abohar","Amritsar","Anandpur Sahib","Banga","Barnala","Batala","Bathinda","Dasuya","Dera Bassi","Derabassi","Dhuri","Faridkot","Fatehgarh Sahib","Fazilka","Firozpur","Gidderbaha","Gurdaspur","Hoshiarpur","Jagraon","Jalandhar","Kapurthala","Khanna","Kharar","Lalru","Lehra","Longowal","Ludhiana","Malerkotla","Malout","Mansa","Moga","Mohali","Morinda","Mukerian","Muktsar","Nabha","Nangal","Nawanshahr","Pathankot","Patiala","Phagwara","Rajpura","Rampura Phul","Ropar","Rupnagar","Samana","Sangrur","Sirhind","Sunam","Talwandi Sabo","Tarn Taran","Zira","Zirakpur"],"Rajasthan":["Abu Road","Ajmer","Alwar","Balotra","Banswara","Baran","Barmer","Beawar","Behror","Bharatpur","Bhawani Mandi","Bhilwara","Bhinmal","Bhiwadi","Bikaner","Bundi","Chittorgarh","Chomu","Churu","Dausa","Dhaulpur","Didwana","Dungarpur","Falna","Fatehpur","Gangapur City","Hanumangarh","Jaipur","Jaisalmer","Jalore","Jhalawar","Jhunjhunu","Jodhpur","Karauli","Khetri","Kishangarh","Kota","Kotputli","Ladnun","Makrana","Mandawa","Merta","Mount Abu","Nagaur","Nawalgarh","Neemrana","Pali","Phalodi","Pokaran","Pratapgarh","Pushkar","Rajsamand","Ramganj Mandi","Ratangarh","Rawatbhata","Sangod","Sardarshahar","Sawai Madhopur","Shahpura","Sikar","Sirohi","Sri Ganganagar","Sujangarh","Sumerpur","Suratgarh","Tonk","Udaipur"],"Sikkim":["Gangtok","Gyalshing","Jorethang","Lachen","Lachung","Mangan","Namchi","Nayabazar","Pelling","Rangpo","Ravangla","Rhenock","Singtam","Soreng"],"Tamil Nadu":["Ambattur","Ambur","Arakkonam","Arani","Ariyalur","Attur","Avadi","Avinashi","Bhavani","Chengalpattu","Chennai","Chidambaram","Coimbatore","Coonoor","Cuddalore","Dharapuram","Dharmapuri","Dindigul","Erode","Gobichettipalayam","Gudalur","Gudiyatham","Guindy","Hogenakkal","Hosur","Kanchipuram","Kangeyam","Kanyakumari","Karaikudi","Karur","Kodaikanal","Kotagiri","Kovilpatti","Krishnagiri","Kumbakonam","Madurai","Mahabalipuram","Mayiladuthurai","Mettupalayam","Mettur","Nagapattinam","Nagercoil","Namakkal","Neyveli","Omalur","Ooty","Oragadam","Palani","Palladam","Pallavaram","Panruti","Perambalur","Perungudi","Pollachi","Poonamallee","Pudukkottai","Rajapalayam","Ramanathapuram","Rameswaram","Ranipet","Rasipuram","Salem","Sathyamangalam","Sholinganallur","Siruseri","Sivaganga","Sivakasi","Sriperumbudur","Srivilliputhur","Tambaram","Tenkasi","Thanjavur","Theni","Thiruchendur","Thiruvallur","Thoothukudi","Tiruchengode","Tiruchirappalli","Tirunelveli","Tirupattur","Tiruppur","Tiruvallur","Tiruvannamalai","Tiruvarur","Tuticorin","Udhagamandalam","Udumalaipettai","Valparai","Vaniyambadi","Vellore","Viluppuram","Virudhunagar","Vriddhachalam","Walajapet"],"Telangana":["Adilabad","Ameerpet","Armoor","Balanagar","Begumpet","Bellampalli","Bhongir","Bodhan","Gachibowli","Gadwal","Ghatkesar","HITEC City","Hayathnagar","Hyderabad","Ibrahimpatnam","Jagtial","Jangaon","Jeedimetla","Kamareddy","Karimnagar","Khammam","Kodad","Kothagudem","Kukatpally","LB Nagar","Madhapur","Mahbubnagar","Mancherial","Manuguru","Medak","Medchal","Miryalaguda","Mulugu","Nalgonda","Narayanpet","Nirmal","Nizamabad","Palwancha","Patancheru","Peddapalli","Pocharam","Quthbullapur","Ramagundam","Sangareddy","Secunderabad","Shamshabad","Siddipet","Sircilla","Suryapet","Tandur","Uppal","Vikarabad","Wanaparthy","Warangal","Yellandu","Zaheerabad"],"Tripura":["Agartala","Amarpur","Ambassa","Belonia","Bishalgarh","Dharmanagar","Jirania","Jogendranagar","Kailasahar","Kamalpur","Khowai","Melaghar","Mohanpur","Ranirbazar","Sabroom","Santirbazar","Sonamura","Teliamura","Udaipur"],"Uttar Pradesh":["Agra","Akbarpur","Aligarh","Allahabad","Ambedkar Nagar","Amethi","Amroha","Anpara","Auraiya","Ayodhya","Azamgarh","Baghpat","Bahraich","Ballia","Balrampur","Banda","Barabanki","Bareilly","Basti","Bhadohi","Bijnor","Budaun","Bulandshahr","Chandauli","Chandausi","Chitrakoot","Dadri","Deoband","Deoria","Etah","Etawah","Faizabad","Farrukhabad","Fatehpur","Firozabad","Gautam Buddha Nagar","Ghaziabad","Ghazipur","Gonda","Gorakhpur","Greater Noida","Greater Noida West","Hamirpur","Hapur","Hardoi","Hathras","Jalaun","Jaunpur","Jhansi","Kairana","Kannauj","Kanpur","Kasganj","Kaushambi","Khurja","Kushinagar","Lakhimpur","Lalitpur","Loni","Lucknow","Maharajganj","Mahoba","Mainpuri","Mathura","Mau","Maunath Bhanjan","Meerut","Mirzapur","Modinagar","Moradabad","Mughalsarai","Muradnagar","Muzaffarnagar","Noida","Obra","Orai","Padrauna","Pilibhit","Pratapgarh","Prayagraj","Raebareli","Rampur","Renukoot","Roorkee","Saharanpur","Sahaswan","Sambhal","Shahjahanpur","Shamli","Shrawasti","Siddharthnagar","Sikandrabad","Sitapur","Sonbhadra","Sultanpur","Tanda","Ujhani","Unnao","Varanasi","Vrindavan"],"Uttarakhand":["Almora","Bageshwar","Bazpur","Bhagwanpur","Chamoli","Champawat","Dehradun","Doiwala","Gopeshwar","Haldwani","Haldwani-cum-Kathgodam","Haridwar","Herbertpur","Jaspur","Jhabrera","Kashipur","Kichha","Kotdwar","Laksar","Landhaura","Lansdowne","Manglaur","Munsiyari","Mussoorie","Nainital","New Tehri","Pantnagar","Pauri","Pithoragarh","Ramnagar","Rishikesh","Roorkee","Rudraprayag","Rudrapur","Selaqui","Sitarganj","Srinagar Garhwal","Tanakpur","Tehri","Uttarkashi","Vikasnagar"],"West Bengal":["Agarpara","Alipore","Alipurduar","Amta","Andul","Arambagh","Asansol","Bagdogra","Bagnan","Baguiati","Baharampur","Bakkhali","Bally","Ballygunge","Balurghat","Bangaon","Bankura","Bansberia","Baranagar","Barasat","Bardhaman","Barrackpore","Baruipur","Basanti","Basirhat","Behala","Belgharia","Berhampore","Bhatpara","Bhowanipore","Bidhannagar","Birati","Bishnupur","Bolpur","Budge Budge","Buniadpur","Burdwan","Burrabazar","Canning","Chakdaha","Chandannagar","Chinsurah","Contai","Cooch Behar","Dalkhola","Dankuni","Darjeeling","Dhakuria","Dhaniakhali","Dhulian","Dhupguri","Diamond Harbour","Digha","Dinhata","Domjur","Dubrajpur","Dum Dum","Dumdum","Durgapur","Egra","English Bazar","Esplanade","Falakata","Gangarampur","Garia","Gariahat","Garulia","Ghatal","Gosaba","Guskhara","Habra","Haldia","Haldibari","Halisahar","Hili","Hooghly","Howrah","Ichapur","Islampur","Jadavpur","Jalpaiguri","Jamuria","Jangipur","Jaynagar Majilpur","Jhargram","Joka","Kakdwip","Kaliaganj","Kalimpong","Kalna","Kalyani","Kamarhati","Kanchrapara","Kasba","Katwa","Kestopur","Kharagpur","Khardaha","Kolkata","Konnagar","Krishnanagar","Kulti","Kurseong","Lake Town","Lalgola","Liluah","Madhyamgram","Maheshtala","Mainaguri","Malda","Mandarmani","Mathabhanga","Matigara","Medinipur","Mekhliganj","Memari","Midnapore","Mirik","Murshidabad","Nabadwip","Naihati","Nalhati","Namkhana","New Town","Nimta","Noapara","Panihati","Park Street","Phansidewa","Pujali","Purulia","Raghunathpur","Raiganj","Rajarhat","Rajpur","Rampurhat","Ranaghat","Raniganj","Rishra","Sagar","Sainthia","Salt Lake","Sankrail","Santiniketan","Santragachi","Sealdah","Serampore","Shankarpur","Shantipur","Shyambazar","Siliguri","Sodepur","Sonamukhi","Sonarpur","Sukchar","Sundarbans","Suri","Tajpur","Tamluk","Tarakeswar","Teghoria","Thakurpukur","Titagarh","Tollygunge","Tufanganj","Uluberia","Uttarpara"]};
+	var INDIA_STATES = ["Andaman and Nicobar Islands","Andhra Pradesh","Arunachal Pradesh","Assam","Bihar","Chandigarh","Chhattisgarh","Dadra and Nagar Haveli and Daman and Diu","Delhi","Goa","Gujarat","Haryana","Himachal Pradesh","Jammu and Kashmir","Jharkhand","Karnataka","Kerala","Ladakh","Lakshadweep","Madhya Pradesh","Maharashtra","Manipur","Meghalaya","Mizoram","Nagaland","Odisha","Puducherry","Punjab","Rajasthan","Sikkim","Tamil Nadu","Telangana","Tripura","Uttar Pradesh","Uttarakhand","West Bengal"];
+	var BANKS = ["State Bank of India","Bank of Baroda","Bank of India","Bank of Maharashtra","Canara Bank","Central Bank of India","Indian Bank","Indian Overseas Bank","Punjab & Sind Bank","Punjab National Bank","UCO Bank","Union Bank of India","HDFC Bank","ICICI Bank","Axis Bank","Kotak Mahindra Bank","IndusInd Bank","Yes Bank","IDBI Bank","IDFC FIRST Bank","Federal Bank","South Indian Bank","Karur Vysya Bank","City Union Bank","Tamilnad Mercantile Bank","Karnataka Bank","Jammu & Kashmir Bank","RBL Bank","Bandhan Bank","CSB Bank","DCB Bank","Dhanlaxmi Bank","Nainital Bank","AU Small Finance Bank","Equitas Small Finance Bank","Ujjivan Small Finance Bank","Jana Small Finance Bank","Suryoday Small Finance Bank","Utkarsh Small Finance Bank","ESAF Small Finance Bank","Capital Small Finance Bank","Fincare Small Finance Bank","North East Small Finance Bank","Shivalik Small Finance Bank","Unity Small Finance Bank","India Post Payments Bank","Airtel Payments Bank","Paytm Payments Bank","Fino Payments Bank","Jio Payments Bank","NSDL Payments Bank","Citibank","Standard Chartered Bank","HSBC","Deutsche Bank","DBS Bank India","Barclays Bank","Bank of America","JPMorgan Chase Bank","Doha Bank","Emirates NBD","First Abu Dhabi Bank","Mashreq Bank","Credit Agricole","BNP Paribas","Societe Generale","Bank of Ceylon","Sonali Bank","Woori Bank","Shinhan Bank","KEB Hana Bank","Mizuho Bank","MUFG Bank","SBM Bank India","American Express Banking","Bangiya Gramin Vikash Bank","Uttar Banga Kshetriya Gramin Bank","Paschim Banga Gramin Bank","Andhra Pradesh Grameen Bank","Telangana Grameena Bank","Karnataka Gramin Bank","Kerala Gramin Bank","Tamil Nadu Grama Bank","Maharashtra Gramin Bank","Madhya Pradesh Gramin Bank","Odisha Gramya Bank","Utkal Grameen Bank","Assam Gramin Vikash Bank","Bihar Gramin Bank","Uttar Bihar Gramin Bank","Dakshin Bihar Gramin Bank","Jharkhand Rajya Gramin Bank","Baroda UP Bank","Baroda Gujarat Gramin Bank","Baroda Rajasthan Kshetriya Gramin Bank","Punjab Gramin Bank","Himachal Pradesh Gramin Bank","Haryana Gramin Bank","Aryavart Bank","Prathama UP Gramin Bank","Saraswat Co-operative Bank","Cosmos Co-operative Bank","Abhyudaya Co-operative Bank","TJSB Sahakari Bank","Bassein Catholic Co-operative Bank","Kalupur Commercial Co-operative Bank","Nutan Nagarik Sahakari Bank","Mehsana Urban Co-operative Bank","SVC Co-operative Bank","Shamrao Vithal Co-operative Bank","The Mumbai District Central Co-operative Bank","The Kerala State Co-operative Bank","The West Bengal State Co-operative Bank","The Bhawanipur Co-operative Bank","The Calcutta Co-operative Bank"];
+	var view = document.getElementById("view");
+	var side = document.getElementById("side");
+	var ME = { user: "", full_name: "", roles: [] };
+	var cache = { requests: [], filter: "all", q: "", invoices: [], ifilter: "all", iq: "", lines: [], itemMap: {}, items: [{ code: "", qty: 1, rate: "" }] };
+
+	function esc(s) {
+		return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+			return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+		});
+	}
+	function money(n) {
+		n = Number(n || 0);
+		return n >= 100000 ? "₹" + (n / 100000).toFixed(2) + " L" : "₹" + Math.round(n).toLocaleString("en-IN");
+	}
+	function hasRole() {
+		for (var i = 0; i < arguments.length; i++) if (ME.roles.indexOf(arguments[i]) > -1) return true;
+		return false;
+	}
+	function errText(j) {
+		try {
+			if (j._server_messages) {
+				var m = JSON.parse(j._server_messages);
+				return m.map(function (x) { return JSON.parse(x).message; }).join(" ").replace(/<[^>]+>/g, "");
+			}
+		} catch (e) { /* ignore */ }
+		return j.exception ? String(j.exception).split(":").slice(1).join(":").trim() || "Something went wrong" : "Something went wrong";
+	}
+	function api(method, args, post) {
+		var opts = { headers: { Accept: "application/json", "X-Frappe-CSRF-Token": CSRF }, credentials: "same-origin" };
+		var url = "/api/method/" + method;
+		if (post) {
+			opts.method = "POST";
+			opts.headers["Content-Type"] = "application/json";
+			opts.body = JSON.stringify(args || {});
+		} else if (args) {
+			url += "?" + new URLSearchParams(args).toString();
+		}
+		return fetch(url, opts).then(function (r) {
+			return r.json().catch(function () { return {}; }).then(function (j) {
+				if (!r.ok) throw new Error(errText(j));
+				return j.message;
+			});
+		});
+	}
+	function toast(t) {
+		var d = document.createElement("div");
+		d.className = "toast";
+		d.textContent = t;
+		document.body.appendChild(d);
+		setTimeout(function () { d.remove(); }, 2500);
+	}
+	function pill(state) {
+		var m = {
+			"Pending Manager Approval": ["#FEF3C7", "#92400E"],
+			Approved: ["#DCFCE7", "#166534"],
+			Rejected: ["#FEE2E2", "#B91C1C"],
+			Draft: ["#EDF0F4", "#5B6675"],
+			"Pending Approval": ["#FEF3C7", "#92400E"],
+			"Pending Acknowledgement": ["#FFEDD5", "#9A3412"],
+			Complete: ["#DCFCE7", "#166534"],
+			Pending: ["#FEE2E2", "#B91C1C"],
+			Bad: ["#FEE2E2", "#B91C1C"],
+			Average: ["#FEF3C7", "#92400E"],
+			Good: ["#DCFCE7", "#166534"],
+			Great: ["#BBF7D0", "#14532D"],
+			"Awaiting Payment": ["#DBEAFE", "#1E40AF"],
+			Paid: ["#DCFCE7", "#166534"],
+			Verified: ["#DCFCE7", "#166534"],
+			"Not verified": ["#FEF3C7", "#92400E"]
+		}[state] || ["#EDF0F4", "#5B6675"];
+		var shown = { "Pending Approval": "Pending Director approval" }[state] || state;
+		return '<span class="pill" style="background:' + m[0] + ";color:" + m[1] + '">' + esc(shown) + "</span>";
+	}
+
+	/* ---------- shell ---------- */
+	var DESK = [["Reports", "/app/query-report/General Ledger"]];
+	function renderSide(active, waiting) {
+		var h = '<div class="logo">Praxis ERP</div>';
+		h += link("dashboard", "#/dashboard", "Dashboard", active);
+		h += link("requests", "#/requests", "Requests", active);
+		if (hasRole("Requester", "Invoice Approver", "Director", "Purchase User", "Purchase Manager", "Accounts User", "Accounts Manager", "System Manager"))
+			h += link("invoices", "#/invoices", "Invoices", active);
+		if (hasRole("Department Manager", "Purchase Manager", "System Manager"))
+			h += link("approvals", "#/approvals", "Approvals", active, waiting);
+		if (hasRole("Purchase User", "Purchase Manager", "Accounts User", "Accounts Manager", "System Manager")) {
+			h += "<h4>Procurement</h4>";
+			h += link("orders", "#/orders", "Purchase orders", active);
+			h += link("suppliers", "#/suppliers", "Suppliers", active);
+			h += link("items", "#/items", "Items", active);
+			h += link("inventory", "#/inventory", "Inventory", active);
+			h += link("services", "#/services", "Service log", active);
+			if (hasRole("Accounts User", "Accounts Manager", "System Manager")) { h += link("payments", "#/payments", "Payments", active); h += link("tally", "#/tally", "Tally", active); }
+			h += link("documents", "#/documents", "Documents", active);
+			h += "<h4>Coming next (opens ERPNext)</h4>";
+			DESK.forEach(function (d) { h += '<a href="' + d[1] + '">' + esc(d[0]) + "</a>"; });
+		}
+		h += '<div class="who">Signed in as<b>' + esc(ME.full_name || ME.user) + '</b><button id="logout">Log out</button></div>';
+		side.innerHTML = h;
+	}
+	function link(id, href, label, active, badge) {
+		return '<a href="' + href + '" class="' + (id === active ? "on" : "") + '">' + esc(label) +
+			(badge ? '<span class="badge">' + badge + "</span>" : "") + "</a>";
+	}
+
+	/* ---------- views ---------- */
+	function vDashboard() {
+		return api("praxiserp.api.get_dashboard").then(function (d) {
+			renderSide("dashboard", d.kpis.waiting);
+			var k = d.kpis;
+			var cards = [
+				["Total requests", k.total, "This financial year", "", "#/requests", "req", "all"],
+				["Waiting for approval", k.waiting, k.waiting ? "Oldest: " + k.oldest_wait + " days" : "Nothing pending", "warn", "#/requests", "req", "waiting"],
+				["Approved requests", k.approved_requests, k.approved_awaiting_po + " still awaiting a PO", "", "#/requests", "req", "approved"],
+				["Purchase orders generated", k.po_count, money(k.po_value) + ", " + k.open_po + " open", "", "#/orders", "", ""],
+				["Approved invoices", k.inv_approved_count, money(k.inv_approved_value) + " approved by the Director", "", "#/invoices", "inv", "approved"],
+				["Payment due", money(k.unpaid_amount), "Director approved: " + k.unpaid_count + " bills, " + k.overdue_count + " overdue", "warn", "#/invoices", "inv", "pay"],
+				["Spend this year", money(k.spend), "FY " + d.fiscal_year, "", "#/invoices", "inv", "approved"]
+			].map(function (c) {
+				return '<a class="kpi ' + c[3] + '" href="' + c[4] + '" data-kt="' + c[5] + '" data-kf="' + c[6] + '" title="Click to see the details"><div class="n">' + esc(c[0]) + '</div><div class="v">' + esc(c[1]) + '</div><div class="t">' + esc(c[2]) + "</div></a>";
+			}).join("");
+			var maxM = Math.max.apply(null, [1].concat(d.monthly.map(function (m) { return m.amount; })));
+			var bars = d.monthly.map(function (m) {
+				return '<div class="bar"><b>' + (m.amount / 100000).toFixed(1) + '</b><i style="height:' + Math.max(4, Math.round(m.amount / maxM * 150)) + 'px"></i><span>' + esc(m.label) + "</span></div>";
+			}).join("");
+			var colors = { "Ordered or closed": "#1F5FBF", Draft: "#8A94A6", "Waiting for approval": "#B45309", Approved: "#166534", Rejected: "#B91C1C" };
+			var maxS = Math.max.apply(null, [1].concat(Object.keys(d.statuses).map(function (x) { return d.statuses[x]; })));
+			var sts = Object.keys(d.statuses).map(function (n) {
+				var c = d.statuses[n];
+				return '<div class="st"><div><span>' + esc(n) + "</span><b>" + c + '</b></div><u><b style="width:' + Math.round(c / maxS * 100) + "%;background:" + colors[n] + '"></b></u></div>';
+			}).join("");
+			var rows = d.waiting.length ? d.waiting.map(function (r) {
+				return '<div class="tr c5"><a href="#/requests/' + encodeURIComponent(r.name) + '">' + esc(r.name) + "</a><span>" + esc(r.by) + "<small>" + esc(r.dept) + "</small></span><span>" + esc(r.what) + "<small>Waiting " + r.age + " days</small></span><b>" + esc(money(r.amount)) + '</b><span style="display:flex;gap:8px"><button class="btn sm pri" data-do="Approve" data-name="' + esc(r.name) + '">Approve</button><button class="btn sm neg" data-do="Reject" data-name="' + esc(r.name) + '">Reject</button></span></div>';
+			}).join("") : '<div class="empty">No requests are waiting for approval.</div>';
+			function list(arr, fn, empty) { return arr.length ? arr.map(fn).join("") : '<div class="empty">' + empty + "</div>"; }
+			view.innerHTML =
+				'<div class="head"><div><h1>Procurement dashboard</h1><p class="sub">Year-wise view: FY ' + esc(d.fiscal_year) + '. Figures follow your permissions.</p></div><a class="btn pri" style="display:inline-flex;align-items:center;text-decoration:none" href="#/requests/new">New request</a></div>' +
+				'<div class="kpis">' + cards + "</div>" +
+				'<div class="row"><div class="card" style="flex:2 1 420px"><h3>Monthly spend<small>Rupees in lakh, purchase invoices</small></h3><div class="bars">' + bars + '</div></div><div class="card" style="flex:1 1 300px"><h3>Requests by status</h3>' + sts + "</div></div>" +
+				'<div class="row"><div class="card" style="flex:2 1 560px"><h3>Waiting for approval</h3><div class="tw"><div class="tr c5 h"><span>Request</span><span>Requested by</span><span>For</span><span>Amount</span><span>Action</span></div>' + rows + "</div></div>" +
+				'<div style="flex:1 1 280px;display:flex;flex-direction:column;gap:14px"><div class="card"><h3>Services due soon</h3>' +
+				list(d.services, function (s) { return '<div class="li"><span>' + esc(s.name) + "</span><b>" + esc(s.due) + "</b></div>"; }, "No services recorded yet.") +
+				'</div><div class="card"><h3>Low stock</h3>' +
+				list(d.low_stock, function (s) { return '<div class="li"><span>' + esc(s.name) + '</span><b style="color:#B91C1C">' + Math.round(s.qty) + " left</b></div>"; }, "Nothing below its safety stock.") +
+				"</div></div></div>";
+		});
+	}
+
+	function reqRows() {
+		var q = cache.q.toLowerCase();
+		var f = cache.filter;
+		var rows = cache.requests.filter(function (r) {
+			var okF = f === "all" || (f === "waiting" && r.state === "Pending Manager Approval") ||
+				(f === "approved" && r.state === "Approved") || (f === "rejected" && r.state === "Rejected") ||
+				(f === "draft" && r.state === "Draft");
+			var okQ = !q || (r.name + " " + r.what + " " + r.by + " " + r.dept).toLowerCase().indexOf(q) > -1;
+			return okF && okQ;
+		});
+		if (!rows.length) return '<div class="empty">No requests found.</div>';
+		return rows.map(function (r) {
+			return '<div class="tr c6"><a href="#/requests/' + encodeURIComponent(r.name) + '">' + esc(r.name) + "</a><span>" + esc(r.by) + "<small>" + esc(r.dept) + "</small></span><span>" + esc(r.what) + "<small>Raised " + esc(r.date) + "</small></span><b>" + esc(money(r.amount)) + "</b>" + pill(r.state) + "<span>" + esc(r.required_by) + "</span></div>";
+		}).join("");
+	}
+	function vRequests() {
+		return api("praxiserp.api.get_requests").then(function (rows) {
+			cache.requests = rows;
+			var waiting = rows.filter(function (r) { return r.state === "Pending Manager Approval"; }).length;
+			renderSide("requests", hasRole("Department Manager", "Purchase Manager", "System Manager") ? waiting : 0);
+			var chips = [["all", "All"], ["draft", "Draft"], ["waiting", "Waiting"], ["approved", "Approved"], ["rejected", "Rejected"]].map(function (c) {
+				return '<button class="chip ' + (cache.filter === c[0] ? "on" : "") + '" data-filter="' + c[0] + '">' + c[1] + "</button>";
+			}).join("");
+			view.innerHTML =
+				'<div class="head"><div><h1>Requests</h1><p class="sub">Material and service requests you are allowed to see.</p></div><a class="btn pri" style="display:inline-flex;align-items:center;text-decoration:none" href="#/requests/new">New request</a></div>' +
+				'<div class="chips">' + chips + '</div><div class="fld" style="max-width:360px"><label for="q">Search</label><input id="q" value="' + esc(cache.q) + '" placeholder="Request number, item, person or department"></div>' +
+				'<div class="card"><div class="tw"><div class="tr c6 h"><span>Request</span><span>Requested by</span><span>For</span><span>Amount</span><span>Status</span><span>Required by</span></div><div id="reqrows">' + reqRows() + "</div></div></div>";
+		});
+	}
+
+	function flow(state, status) {
+		var names = ["Requested", "Manager approval", "Procurement", "Bill uploaded", "Accounts check", "Paid"];
+		var cur = 0;
+		if (state === "Pending Manager Approval") cur = 1;
+		else if (state === "Approved") cur = ["Ordered", "Received", "Partially Received"].indexOf(status) > -1 ? 3 : 2;
+		return '<div class="flow">' + names.map(function (n, i) {
+			var c = ["#EDF0F4", "#5B6675", "#8A94A6"];
+			if (i < cur) c = ["#DCFCE7", "#166534", "#166534"];
+			else if (i === cur) c = state === "Rejected" ? ["#FEE2E2", "#B91C1C", "#B91C1C"] : ["#FEF3C7", "#92400E", "#B45309"];
+			return '<span style="background:' + c[0] + ";color:" + c[1] + '"><i style="background:' + c[2] + '"></i>' + n + "</span>";
+		}).join("") + "</div>";
+	}
+	/* ---------- pre-procurement checklist ---------- */
+	function chkFields(c) {
+		c = c || {};
+		var sel = function (id, label, arr, v) {
+			return '<div class="fld" style="flex:1 1 200px"><label for="' + id + '">' + label + '</label><select id="' + id + '"><option value="">Select</option>' + arr.map(function (x) { return "<option" + (x === v ? " selected" : "") + ">" + esc(x) + "</option>"; }).join("") + "</select></div>";
+		};
+		return '<div class="row" style="margin-bottom:0">' + sel("ck_pt", "Payment type", ["Advance", "Immediate", "After service"], c.payment_type) + sel("ck_ws", "Work status", ["Complete", "Pending", "Quality check"], c.work_status) +
+			'<div class="fld" style="flex:1 1 200px"><label for="ck_wr">Warranty / support</label><input id="ck_wr" value="' + esc(c.warranty || "") + '" placeholder="For example: 1 year"></div><div class="fld" style="flex:1 1 200px"><label for="ck_rp">Responsible person</label><input id="ck_rp" value="' + esc(c.responsible || "") + '"></div></div>' +
+			'<label style="display:flex;gap:8px;align-items:center;margin:4px 0 10px;font-size:14px"><input type="checkbox" id="ck_pc"' + (c.price_checked ? " checked" : "") + '> Price verified with other vendor</label>' +
+			'<div class="fld"><label for="ck_pn">Price comparison details (vendors and quotes)</label><textarea id="ck_pn" rows="2">' + esc(c.price_note || "") + '</textarea></div><div class="fld"><label for="ck_rm">Remarks</label><textarea id="ck_rm" rows="2">' + esc(c.remarks || "") + "</textarea></div>";
+	}
+	function chkData() {
+		var pc = document.getElementById("ck_pc");
+		return { payment_type: val("ck_pt"), work_status: val("ck_ws"), price_checked: pc && pc.checked ? 1 : 0, price_note: val("ck_pn"), warranty: val("ck_wr"), responsible: val("ck_rp"), remarks: val("ck_rm") };
+	}
+	function chkView(c) {
+		if (!c) return "";
+		var missing = [];
+		if (!c.payment_type) missing.push("payment type");
+		if (!c.work_status) missing.push("work status");
+		if (!c.price_checked) missing.push("price check");
+		if (!c.warranty) missing.push("warranty");
+		if (!c.responsible) missing.push("responsible person");
+		var badge = c.done ? '<span class="pill" style="background:#DCFCE7;color:#166534">Checklist complete</span>' : '<span class="pill" style="background:#FEF3C7;color:#92400E">Incomplete: ' + esc(missing.join(", ")) + "</span>";
+		return '<div style="margin-bottom:10px">' + badge + '</div><div class="grid2"><div><small>Payment type</small>' + esc(c.payment_type || "-") + "</div><div><small>Work status</small>" + esc(c.work_status || "-") + "</div><div><small>Price verified with other vendor</small>" + (c.price_checked ? "Yes" : "No") + "</div><div><small>Warranty / support</small>" + esc(c.warranty || "-") + "</div><div><small>Responsible person</small>" + esc(c.responsible || "-") + '</div></div><div style="margin-top:12px;font-size:12px;color:#5B6675">Price comparison</div><div style="font-size:14px;white-space:pre-wrap">' + esc(c.price_note || "None") + '</div><div style="margin-top:12px;font-size:12px;color:#5B6675">Remarks</div><div style="font-size:14px;white-space:pre-wrap">' + esc(c.remarks || "None") + "</div>";
+	}
+	function chkCard(r) {
+		if (!r.checklist) return "";
+		cache.chk = { name: r.name, c: r.checklist };
+		return '<div class="card"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><h3>Pre-procurement checklist</h3>' + (r.can_edit_checklist ? '<button class="btn sm" id="chk-edit">Edit checklist</button>' : "") + '</div><div id="chkbox">' + chkView(r.checklist) + "</div></div>";
+	}
+
+	function vDetail(name) {
+		return api("praxiserp.api.get_request", { name: name }).then(function (r) {
+			renderSide("requests");
+			var total = r.items.reduce(function (a, i) { return a + (i.amount || 0); }, 0);
+			var editBtn = r.can_edit ? '<a class="btn" style="display:inline-flex;align-items:center;text-decoration:none" href="#/requests/edit/' + encodeURIComponent(r.name) + '">Edit request</a>' : "";
+			var btns = editBtn + r.actions.map(function (a) {
+				var cls = a === "Reject" ? "btn neg" : (a === "Approve" || a === "Submit for Approval" ? "btn pri" : "btn");
+				return '<button class="' + cls + '" data-do="' + esc(a) + '" data-name="' + esc(r.name) + '">' + esc(a) + "</button>";
+			}).join("");
+			var items = r.items.map(function (i) {
+				return '<div class="tr c4" style="min-width:520px"><span><b>' + esc(i.name) + "</b><small>" + esc(i.code) + "</small></span><span>" + esc(i.uom) + "</span><span>" + esc(i.qty) + "</span><b>" + esc(money(i.amount)) + "</b></div>";
+			}).join("");
+			var act = r.activity.map(function (a) {
+				return '<div class="li" style="flex-direction:column;gap:2px"><b>' + esc(a.what) + '</b><span style="color:#5B6675">' + esc(a.who) + ", " + esc(a.when) + "</span></div>";
+			}).join("");
+			view.innerHTML =
+				'<div class="head"><div><a href="#/requests" style="font-size:13px">Back to requests</a><h1>' + esc(r.name) + " " + pill(r.state) + '</h1></div><div style="display:flex;gap:10px;flex-wrap:wrap">' + btns + "</div></div>" +
+				flow(r.state, r.status) +
+				'<div class="row"><div style="flex:2 1 520px;min-width:0;display:flex;flex-direction:column;gap:14px">' +
+				'<div class="card"><h3>Request details</h3><div class="grid2"><div><small>Requested by</small>' + esc(r.by) + "</div><div><small>Department</small>" + esc(r.dept) + "</div><div><small>Date raised</small>" + esc(r.date) + "</div><div><small>Required by</small>" + esc(r.required_by) + '</div></div><div style="margin-top:16px;font-size:12px;color:#5B6675">Purpose / justification</div><div style="font-size:14px;line-height:1.5;margin-top:3px">' + esc(r.purpose || "None given") + "</div></div>" +
+				chkCard(r) +
+				'<div class="card"><h3>Items</h3><div class="tw"><div class="tr c4 h" style="min-width:520px"><span>Item</span><span>Unit</span><span>Qty</span><span>Amount</span></div>' + items + '</div><p class="sub" style="text-align:right">Total <b>' + esc(money(total)) + "</b></p></div></div>" +
+				'<div class="card" style="flex:1 1 280px"><h3>Activity</h3>' + act + "</div></div>";
+		});
+	}
+
+	function itemRows() {
+		return cache.items.map(function (it, i) {
+			return '<div class="irow"><input list="dl" data-i="' + i + '" data-k="code" value="' + esc(it.code) + '" placeholder="Type to find an item" aria-label="Item"><input type="number" min="1" data-i="' + i + '" data-k="qty" value="' + esc(it.qty) + '" aria-label="Quantity"><input type="number" min="0" data-i="' + i + '" data-k="rate" value="' + esc(it.rate) + '" placeholder="Rate" aria-label="Estimated rate"><button class="btn sm neg" data-del="' + i + '" aria-label="Remove item">x</button></div>';
+		}).join("");
+	}
+	function vNew(editName) {
+		renderSide("requests");
+		cache.editName = editName || null;
+		cache.items = [{ code: "", qty: 1, rate: "" }];
+		return Promise.all([api("praxiserp.api.get_departments"), editName ? api("praxiserp.api.get_request", { name: editName }) : Promise.resolve(null)]).then(function (res) {
+			var deps = res[0], r = res[1];
+			if (r) {
+				if (!r.can_edit) throw new Error("This request can no longer be edited.");
+				cache.items = r.items.map(function (i) { return { code: i.code, qty: i.qty, rate: i.rate || "" }; });
+				if (!cache.items.length) cache.items = [{ code: "", qty: 1, rate: "" }];
+			}
+			var opts = '<option value="">Select department</option>' + deps.map(function (d) { return '<option' + (r && r.dept === d ? " selected" : "") + '>' + esc(d) + "</option>"; }).join("");
+			view.innerHTML =
+				'<div class="head"><div><a href="#/requests' + (r ? "/" + encodeURIComponent(r.name) : "") + '" style="font-size:13px">' + (r ? "Back to request" : "Back to requests") + "</a><h1>" + (r ? "Edit " + esc(r.name) : "New request") + '</h1></div></div><div id="err"></div>' +
+				'<div class="card" style="max-width:820px"><div class="row" style="margin-bottom:0"><div class="fld" style="flex:1 1 240px"><label for="dep">Department</label><select id="dep">' + opts + '</select></div><div class="fld" style="flex:1 1 200px"><label for="req">Required by</label><input id="req" type="date" value="' + esc(r ? r.required_by : "") + '"></div></div>' +
+				'<div class="fld"><label for="pur">Purpose / justification</label><textarea id="pur" rows="3" placeholder="Write anything: why it is needed, background, context">' + esc(r ? r.purpose : "") + '</textarea></div>' +
+				'<div class="card" style="margin-bottom:14px;background:#F8FAFC"><h3>Checklist before procurement <small>optional, can also be filled at approval</small></h3>' + chkFields(r ? r.checklist : null) + '</div>' +
+				'<div class="fld"><label>Items</label><datalist id="dl"></datalist><div id="items">' + itemRows() + '</div><div><button class="btn sm" id="additem">Add another item</button></div></div>' +
+				'<div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn" id="savedraft">' + (r ? "Save changes" : "Save as draft") + '</button><button class="btn pri" id="savesubmit">Submit for approval</button></div></div>';
+		});
+	}
+	function submitNew(submit) {
+		var err = document.getElementById("err");
+		err.innerHTML = "";
+		var data = {
+			department: document.getElementById("dep").value,
+			required_by: document.getElementById("req").value,
+			purpose: document.getElementById("pur").value,
+			checklist: chkData(),
+			submit: submit ? 1 : 0,
+			items: cache.items.filter(function (i) { return i.code; }).map(function (i) { return { item_code: i.code, qty: i.qty, rate: i.rate }; })
+		};
+		if (!data.department) { err.innerHTML = '<div class="err">Choose a department.</div>'; return; }
+		if (!data.items.length) { err.innerHTML = '<div class="err">Add at least one item.</div>'; return; }
+		var call = cache.editName
+			? api("praxiserp.api.update_request", { name: cache.editName, data: JSON.stringify(data) }, true)
+			: api("praxiserp.api.create_request", { data: JSON.stringify(data) }, true);
+		call.then(function (name) {
+			toast(name + " saved");
+			location.hash = "#/requests/" + encodeURIComponent(name);
+		}).catch(function (e) { err.innerHTML = '<div class="err">' + esc(e.message) + "</div>"; });
+	}
+
+	function vApprovals() {
+		return api("praxiserp.api.get_approvals", { tab: "waiting" }).then(function (d) {
+			renderSide("approvals", d.waiting_total);
+			var cards = d.rows.length ? d.rows.map(function (r) {
+				return '<div class="acard"><div class="m"><b>' + esc(r.name) + "</b><span>Waiting " + r.age + ' days</span></div><div class="w">' + esc(r.what) + '</div><div style="font-size:13px;color:#5B6675">' + esc(r.by) + (r.dept ? ", " + esc(r.dept) : "") + '</div><div class="a">' + esc(money(r.amount)) + '</div><div class="b"><button class="btn neg" data-do="Reject" data-name="' + esc(r.name) + '">Reject</button><button class="btn pri" data-do="Approve" data-name="' + esc(r.name) + '">Approve</button></div><div style="margin-top:8px"><a href="#/requests/' + encodeURIComponent(r.name) + '" style="font-size:13px">View details</a></div></div>';
+			}).join("") : '<div class="empty">Nothing is waiting for your approval.</div>';
+			view.innerHTML = '<div class="head"><div><h1>Approvals</h1><p class="sub">' + d.waiting_total + " waiting</p></div></div>" + cards;
+		});
+	}
+
+	/* ---------- phase 2 views ---------- */
+	function table(cols, head, rows, cls) {
+		return '<div class="card"><div class="tw"><div class="tr ' + cls + ' h">' + head.map(function (x) { return "<span>" + x + "</span>"; }).join("") + "</div>" + (rows || '<div class="empty">Nothing here yet.</div>') + "</div></div>";
+	}
+	function opts(arr, first) {
+		return (first ? '<option value="">' + first + "</option>" : "") + arr.map(function (x) { return "<option>" + esc(x) + "</option>"; }).join("");
+	}
+	function supRows() {
+		var q = (cache.sq || "").toLowerCase().trim(), f = cache.sfil || "all";
+		var rows = (cache.sups || []).filter(function (x) {
+			if (f === "verified" && !x.praxis_verified) return false;
+			if (f === "unverified" && x.praxis_verified) return false;
+			if (!q) return true;
+			var hay = [x.supplier_name, x.name, x.praxis_contact_person, x.praxis_mobile, x.praxis_gstin, x.praxis_pan, x.tax_id, x.praxis_city, x.praxis_email, x.supplier_group].join(" ").toLowerCase();
+			return q.split(/\s+/).every(function (w) { return hay.indexOf(w) > -1; });
+		});
+		var cnt = document.getElementById("supcount");
+		if (cnt) cnt.textContent = "Showing " + rows.length + " of " + (cache.sups || []).length;
+		if (!rows.length) return '<div class="empty">No suppliers match your search.</div>';
+		return rows.map(function (x) {
+			var ok = x.praxis_verified;
+			return '<div class="tr s6"><a href="#/suppliers/' + encodeURIComponent(x.name) + '"><b>' + esc(x.supplier_name) + "</b></a><span>" + esc(x.praxis_contact_person || "") + "</span><span>" + esc(x.praxis_mobile || "") + "</span><span>" + esc(x.praxis_gstin || "") + "</span><span>" + esc(x.praxis_pan || x.tax_id || "") + "</span>" + pill(ok ? "Verified" : "Not verified") + "</div>";
+		}).join("");
+	}
+	function vSuppliers() {
+		return api("praxiserp.api.get_suppliers").then(function (list) {
+			cache.sups = list;
+			renderSide("suppliers");
+			var chips = [["all", "All"], ["verified", "Verified"], ["unverified", "Not verified"]].map(function (c) {
+				return '<button class="chip ' + ((cache.sfil || "all") === c[0] ? "on" : "") + '" data-supf="' + c[0] + '">' + c[1] + "</button>";
+			}).join("");
+			view.innerHTML = '<div class="head"><div><h1>Suppliers</h1><p class="sub">Vendors you buy from. Only verified suppliers can be paid. Names must match Tally exactly.</p></div><a class="btn pri" style="display:inline-flex;align-items:center;text-decoration:none" href="#/suppliers/new">Add supplier</a></div>' +
+				'<div class="chips">' + chips + '</div><div class="fld" style="max-width:420px"><label for="sq">Search suppliers</label><input id="sq" type="search" autocomplete="off" value="' + esc(cache.sq || "") + '" placeholder="Name, contact person, mobile, GSTIN, PAN or city"></div>' +
+				'<p class="sub" id="supcount" style="margin:-4px 0 10px"></p>' +
+				'<div class="card"><div class="tw"><div class="tr s6 h"><span>Supplier</span><span>Contact person</span><span>Mobile</span><span>GSTIN</span><span>PAN</span><span>Status</span></div><div id="suprows">' + supRows() + "</div></div></div>";
+			document.getElementById("suprows").innerHTML = supRows(); /* fills the count line */
+		});
+	}
+	function sfld(k, label, v, extra) {
+		extra = extra || {};
+		var inp = extra.area
+			? '<textarea id="sf_' + k + '" rows="2">' + esc(v || "") + "</textarea>"
+			: '<input id="sf_' + k + '" value="' + esc(v || "") + '"' + (extra.ph ? ' placeholder="' + esc(extra.ph) + '"' : "") + (extra.up ? ' style="text-transform:uppercase"' : "") + ">";
+		return '<div class="fld" style="flex:1 1 ' + (extra.w || 220) + 'px"><label for="sf_' + k + '">' + label + '</label>' + inp + '<small class="fm" id="fm_' + k + '" style="color:#B91C1C"></small></div>';
+	}
+	var SUPKEYS = ["supplier_name", "supplier_group", "contact_person", "mobile", "email", "address", "city", "state", "pincode", "pan", "gstin", "msme", "msme_no", "bank_holder", "bank_name", "account_no", "ifsc"];
+	function supData() {
+		var o = {};
+		SUPKEYS.forEach(function (k) { o[k] = val("sf_" + k); });
+		return o;
+	}
+	function stateFld(v) {
+		var found = INDIA_STATES.filter(function (s) { return s.toLowerCase() === String(v || "").toLowerCase(); })[0];
+		var list = INDIA_STATES.slice();
+		if (v && !found) list.unshift(v);
+		var cur = found || v || "";
+		return '<div class="fld" style="flex:1 1 200px"><label for="sf_state">State</label><select id="sf_state"><option value="">Select state</option>' + list.map(function (s) { return "<option" + (s === cur ? " selected" : "") + ">" + esc(s) + "</option>"; }).join("") + '</select><small class="fm" id="fm_state" style="color:#B91C1C"></small></div>';
+	}
+	function cityFld(v) {
+		return '<div class="fld" style="flex:1 1 200px"><label for="sf_city">City</label><input id="sf_city" list="dl_city" autocomplete="off" value="' + esc(v || "") + '" placeholder="Choose or type"><datalist id="dl_city"></datalist><small class="fm" id="fm_city" style="color:#B91C1C"></small></div>';
+	}
+	function fillCities() {
+		var dl = document.getElementById("dl_city");
+		if (!dl) return;
+		var st = val("sf_state"), arr;
+		if (st && INDIA[st]) arr = INDIA[st];
+		else {
+			var seen = {};
+			arr = [];
+			INDIA_STATES.forEach(function (s) { INDIA[s].forEach(function (c) { if (!seen[c]) { seen[c] = 1; arr.push(c); } }); });
+			arr.sort();
+		}
+		dl.innerHTML = arr.map(function (c) { return '<option value="' + esc(c) + '"></option>'; }).join("");
+	}
+	function bankFld(v) {
+		return '<div class="fld" style="flex:1 1 220px"><label for="sf_bank_name">Bank name</label><input id="sf_bank_name" list="dl_bank" autocomplete="off" value="' + esc(v || "") + '" placeholder="Choose or type"><datalist id="dl_bank">' + BANKS.map(function (b) { return '<option value="' + esc(b) + '"></option>'; }).join("") + '</datalist><small class="fm" id="fm_bank_name" style="color:#B91C1C"></small></div>';
+	}
+	function msmeToggle() {
+		var on = val("sf_msme") === "Yes", box = document.getElementById("msme_box");
+		if (box) box.style.display = on ? "block" : "none";
+	}
+	function vSupplierForm(name) {
+		var isNew = !name;
+		return Promise.all([isNew ? Promise.resolve({}) : api("praxiserp.api.get_supplier", { name: name }), api("praxiserp.api.get_supplier_groups")]).then(function (r) {
+			var d = r[0];
+			renderSide("suppliers");
+			var canVerify = hasRole("Accounts User", "Accounts Manager", "System Manager");
+			var box = "";
+			if (!isNew) {
+				if (d.verified) {
+					box = '<div class="card" style="margin-bottom:14px;border-color:#86EFAC"><h3>Verified for payment</h3><p class="sub">Verified by ' + esc(d.verified_by) + " on " + esc(d.verified_on) + ". " + esc(d.verify_notes || "") + "</p>" + (canVerify ? '<button class="btn sm" id="unverify-sup" data-name="' + esc(d.name) + '">Remove verification</button>' : "") + "</div>";
+				} else {
+					var self = d.created_by === ME.user && !hasRole("System Manager");
+					box = '<div class="card" style="margin-bottom:14px;border-color:#FCD34D"><h3>Not verified: payments to this supplier are blocked</h3><p class="sub">Accounts verifies the PAN and bank details against the PAN card and a cancelled cheque or bank statement. Saving changes to PAN or bank details removes an existing verification.</p>' +
+						(canVerify ? (self ? '<p class="sub"><b>You added this supplier, so another Accounts user must verify it.</b></p>' : '<div class="fld" style="max-width:520px"><label for="vn">Notes (for example: PAN card and cancelled cheque checked)</label><input id="vn"></div><button class="btn pri" id="verify-sup" data-name="' + esc(d.name) + '">Mark as verified</button>') : '<p class="sub">Ask the Accounts team to verify.</p>') + "</div>";
+				}
+			}
+			view.innerHTML = '<div class="head"><div><a href="#/suppliers" style="font-size:13px">Back to suppliers</a><h1>' + (isNew ? "Add supplier" : esc(d.supplier_name)) + '</h1></div></div><div id="err"></div>' + box +
+				'<div class="card" style="max-width:900px"><h3>Basic</h3><div class="row" style="margin-bottom:0">' + sfld("supplier_name", "Supplier name (as in Tally)", d.supplier_name, { w: 300 }) +
+				'<div class="fld" style="flex:1 1 220px"><label for="sf_supplier_group">Group</label><select id="sf_supplier_group">' + opts(r[1], "Select group") + "</select></div></div>" +
+				'<h3>Contact</h3><div class="row" style="margin-bottom:0">' + sfld("contact_person", "Contact person", d.contact_person) + sfld("mobile", "Mobile number", d.mobile, { ph: "10 digit number" }) + sfld("email", "Email", d.email) + "</div>" +
+				'<h3>Address</h3><div class="row" style="margin-bottom:0">' + sfld("address", "Address", d.address, { area: 1, w: 420 }) + stateFld(d.state) + cityFld(d.city) + sfld("pincode", "PIN code", d.pincode, { w: 140 }) + "</div>" +
+				'<h3>Tax identity</h3><div class="row" style="margin-bottom:0">' + sfld("pan", "PAN", d.pan, { ph: "ABCPE1234F", up: 1 }) + sfld("gstin", "GSTIN", d.gstin, { ph: "15 characters", up: 1 }) + "</div>" +
+				'<h3>MSME</h3><div class="row" style="margin-bottom:0"><div class="fld" style="flex:1 1 220px"><label for="sf_msme">Registered under MSME?</label><select id="sf_msme"><option value="No">No</option><option value="Yes">Yes</option><option value="Information Awaited">Information Awaited</option></select></div><div id="msme_box" style="flex:2 1 320px;display:none">' + sfld("msme_no", "Udyam registration number", d.msme_no, { ph: "UDYAM-WB-00-0000000", up: 1 }) + "</div></div>" +
+				'<h3>Bank account</h3><div class="row" style="margin-bottom:0">' + sfld("bank_holder", "Account holder name", d.bank_holder) + bankFld(d.bank_name) + sfld("account_no", "Account number", d.account_no) + sfld("ifsc", "IFSC", d.ifsc, { ph: "HDFC0001234", up: 1 }) + "</div>" +
+				'<h3>Attachments</h3><p class="sub">GST certificate, MSME certificate, PAN card, cancelled cheque or anything else.</p><div id="supfiles">' + (isNew ? "" : '<div class="empty">Loading...</div>') + '</div><div class="fld"><input id="sf_files" type="file" multiple accept=".pdf,image/*,.doc,.docx,.xls,.xlsx"></div>' +
+				'<div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn" id="check-sup">Check details</button><button class="btn pri" id="save-supplier" data-name="' + esc(d.name || "") + '">' + (isNew ? "Add supplier" : "Save changes") + "</button></div>" +
+				'<p class="sub" style="margin-top:12px">Check details tests the format and check digits of PAN, GSTIN, Udyam number, IFSC and mobile, and that the PAN inside the GSTIN matches. It catches typos but does not prove the number belongs to this vendor: that is what verification by Accounts is for.</p></div>';
+			if (d.supplier_group) document.getElementById("sf_supplier_group").value = d.supplier_group;
+			document.getElementById("sf_msme").value = ["Yes", "No", "Information Awaited"].indexOf(d.msme) > -1 ? d.msme : "No";
+			msmeToggle();
+			fillCities();
+			if (!isNew) loadSupFiles(d.name);
+		});
+	}
+	function loadSupFiles(name) {
+		return api("praxiserp.api.get_supplier_files", { name: name }).then(function (fs) {
+			var el = document.getElementById("supfiles");
+			if (!el) return;
+			el.innerHTML = fs.length ? fs.map(function (f) {
+				return '<div class="li"><a href="' + esc(f.url) + '" target="_blank" rel="noopener">' + esc(f.file_name) + '</a><span style="color:#5B6675;font-size:12px">' + esc(f.by) + ", " + esc(f.when) + '</span><button class="btn sm neg" data-delfile="' + esc(f.name) + '" data-sup="' + esc(name) + '">Remove</button></div>';
+			}).join("") : '<div class="empty">Nothing attached yet.</div>';
+		}).catch(function () {});
+	}
+	function uploadSupFiles(name, files) {
+		var chain = Promise.resolve();
+		Array.prototype.forEach.call(files || [], function (f) {
+			chain = chain.then(function () {
+				var fd = new FormData();
+				fd.append("file", f, f.name);
+				fd.append("is_private", "1");
+				fd.append("doctype", "Supplier");
+				fd.append("docname", name);
+				return fetch("/api/method/upload_file", { method: "POST", body: fd, headers: { "X-Frappe-CSRF-Token": CSRF, Accept: "application/json" }, credentials: "same-origin" }).then(function (r) {
+					if (!r.ok) throw new Error("Could not upload " + f.name);
+				});
+			});
+		});
+		return chain;
+	}
+	function showChecks(res) {
+		document.querySelectorAll(".fm").forEach(function (x) { x.textContent = ""; });
+		var keys = Object.keys(res);
+		keys.forEach(function (k) { var el = document.getElementById("fm_" + k); if (el) el.textContent = res[k]; });
+		return keys.length;
+	}
+	function vItems() {
+		return Promise.all([api("praxiserp.api.get_items"), api("praxiserp.api.get_item_groups")]).then(function (r) {
+			renderSide("items");
+			var rows = r[0].map(function (x) {
+				return '<div class="tr i6"><b>' + esc(x.name) + "</b><span>" + esc(x.item_name) + "</span><span>" + esc(x.item_group) + "</span><span>" + (x.is_stock_item ? "Product (stock)" : "Service") + "</span><span>" + esc(x.stock_uom) + "</span><span>" + (x.last_purchase_rate ? esc(money(x.last_purchase_rate)) : "") + "</span></div>";
+			}).join("");
+			view.innerHTML = '<div class="head"><div><h1>Items</h1><p class="sub">Products go into inventory. Services are logged in the service log.</p></div></div><div id="err"></div>' +
+				'<div class="card" style="max-width:920px;margin-bottom:16px"><h3>Add item</h3><div class="row" style="margin-bottom:0"><div class="fld" style="flex:1 1 180px"><label for="ic">Item code</label><input id="ic" placeholder="STN-A4PAPER"></div><div class="fld" style="flex:2 1 240px"><label for="in">Item name</label><input id="in"></div><div class="fld" style="flex:1 1 180px"><label for="ig">Item group</label><select id="ig">' + opts(r[1], "Select group") + '</select></div></div>' +
+				'<div class="row" style="margin-bottom:0"><div class="fld" style="flex:1 1 180px"><label for="it">Type</label><select id="it"><option value="1">Product (add to inventory)</option><option value="0">Service</option></select></div><div class="fld" style="flex:1 1 140px"><label for="iu">Unit</label><input id="iu" value="Nos"></div><div class="fld" style="flex:1 1 140px"><label for="is">Safety stock</label><input id="is" type="number" min="0" placeholder="Optional"></div></div><button class="btn pri" id="save-item">Add item</button></div>' +
+				table(6, ["Code", "Name", "Group", "Type", "Unit", "Last rate"], rows, "i6");
+		});
+	}
+	function vOrders() {
+		return api("praxiserp.api.get_purchase_orders").then(function (list) {
+			renderSide("orders");
+			var rows = list.map(function (x) {
+				return '<div class="tr o7"><a href="#/orders/' + encodeURIComponent(x.name) + '">' + esc(x.name) + "</a><span>" + esc(x.supplier_name || x.supplier) + "</span><span>" + esc(x.transaction_date) + "</span><b>" + esc(money(x.grand_total)) + "</b><span>" + esc(x.docstatus === 0 ? "Draft" : x.status) + "</span><span>" + Math.round(x.per_received || 0) + "% received</span><span>" + Math.round(x.per_billed || 0) + "% billed</span></div>";
+			}).join("");
+			view.innerHTML = '<div class="head"><div><h1>Purchase orders</h1><p class="sub">Orders placed with suppliers.</p></div><div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn pri" style="display:inline-flex;align-items:center;text-decoration:none" href="#/orders/direct">New order</a><a class="btn" style="display:inline-flex;align-items:center;text-decoration:none" href="#/orders/new">From approved request</a></div></div>' +
+				table(7, ["Order", "Supplier", "Date", "Amount", "Status", "Received", "Billed"], rows, "o7");
+		});
+	}
+	function vOrderNew() {
+		return Promise.all([api("praxiserp.api.get_po_candidates"), api("praxiserp.api.get_suppliers")]).then(function (r) {
+			renderSide("orders");
+			var reqs = r[0].map(function (x) { return '<option value="' + esc(x.name) + '">' + esc(x.name + " - " + x.what + " (" + x.by + ")") + "</option>"; }).join("");
+			var sups = r[1].map(function (x) { return '<option value="' + esc(x.name) + '">' + esc(x.supplier_name) + "</option>"; }).join("");
+			view.innerHTML = '<div class="head"><div><a href="#/orders" style="font-size:13px">Back to orders</a><h1>New purchase order</h1><p class="sub">Create it from an approved request.</p></div></div><div id="err"></div>' +
+				'<div class="card" style="max-width:820px"><div class="fld"><label for="por">Approved request</label><select id="por"><option value="">' + (r[0].length ? "Select request" : "No approved requests are waiting") + "</option>" + reqs + '</select></div>' +
+				'<div class="fld"><label for="pos">Supplier</label><select id="pos"><option value="">Select supplier</option>' + sups + '</select></div><div id="porates"></div><button class="btn pri" id="save-po">Create purchase order</button></div>';
+		});
+	}
+	function vOrderDetail(name) {
+		return api("praxiserp.api.get_purchase_order", { name: name }).then(function (o) {
+			renderSide("orders");
+			var s = o.supplier_info || {};
+			var rows = o.items.map(function (i) {
+				return '<div class="tr p6"><span><b>' + esc(i.name) + "</b>" + (i.desc && i.desc !== i.name ? "<small>" + esc(i.desc) + "</small>" : "") + "</span><span>" + esc(i.qty) + " " + esc(i.uom) + "</span><span>" + esc(money(i.price)) + "</span><span>" + esc(i.disc || 0) + "%</span><b>" + esc(money(i.amount)) + "</b></div>";
+			}).join("");
+			var taxes = o.taxes.map(function (t) { return "<div><span>" + esc(t.desc) + "</span><span>" + esc(money(t.amount)) + "</span></div>"; }).join("");
+			var btn = o.docstatus === 0 ? '<button class="btn pri" id="submit-po" data-name="' + esc(o.name) + '">Submit order</button>' : '<a class="btn pri" style="display:inline-flex;align-items:center;text-decoration:none" href="/api/method/praxiserp.api.po_pdf?name=' + encodeURIComponent(o.name) + '">Download PO (PDF)</a>';
+			var bank = s.account_no ? esc(s.bank_name || "") + ", A/c " + esc(s.account_no) + ", IFSC " + esc(s.ifsc || "") : "Not added";
+			view.innerHTML = '<div class="head"><div><a href="#/orders" style="font-size:13px">Back to orders</a><h1>' + esc(o.name) + " " + pill(o.docstatus === 0 ? "Draft" : o.status) + '</h1></div><div style="display:flex;gap:10px;flex-wrap:wrap">' + btn + '</div></div><div id="err"></div>' +
+				(o.supplier_verified ? "" : '<div class="err">Supplier is not verified, so invoices against this order cannot be paid yet. <a href="#/suppliers/' + encodeURIComponent(o.supplier_id) + '">Open supplier</a></div>') +
+				'<div class="card" style="margin-bottom:14px"><h3>Order details</h3><div class="grid2"><div><small>Order date</small>' + esc(o.date) + "</div><div><small>Required by</small>" + esc(o.required_by) + "</div><div><small>Prepared by</small>" + esc(o.by) + "</div><div><small>Request</small>" + (o.request ? '<a href="#/requests/' + encodeURIComponent(o.request) + '">' + esc(o.request) + "</a>" : "Direct order") + "</div></div></div>" +
+				'<div class="card" style="margin-bottom:14px"><h3>Supplier ' + pill(o.supplier_verified ? "Verified" : "Not verified") + '</h3><div class="grid2"><div><small>Name</small>' + esc(o.supplier) + "</div><div><small>Contact</small>" + esc(s.contact_person || "-") + " " + esc(s.mobile || "") + "</div><div><small>GSTIN</small>" + esc(s.gstin || "-") + "</div><div><small>PAN</small>" + esc(s.pan || "-") + "</div><div><small>Address</small>" + esc([s.address, s.city, s.state, s.pincode].filter(Boolean).join(", ") || "-") + "</div><div><small>Bank</small>" + bank + "</div></div></div>" +
+				(o.checklist ? '<div class="card" style="margin-bottom:14px"><h3>Checklist from the request</h3>' + chkView(o.checklist) + "</div>" : "") +
+				table(5, ["Item and description", "Quantity", "Rate", "Disc", "Amount"], rows, "p6") +
+				'<div class="card" style="margin-top:14px"><div class="tot"><div><span>Sub total</span><span>' + esc(money(o.net_total)) + "</span></div>" + taxes + '<div><b>Grand total</b><b>' + esc(money(o.total)) + "</b></div></div></div>" +
+				(o.terms ? '<div class="card" style="margin-top:14px"><h3>Terms and conditions</h3><div style="white-space:pre-wrap;font-size:13px">' + esc(o.terms) + "</div></div>" : "") +
+				(o.docstatus === 1 ? '<p class="sub" style="margin-top:12px">Order placed. Send the PDF to the supplier. When the supplier bill arrives, enter it under Invoices.</p>' : '<p class="sub" style="margin-top:12px">Draft. Submit it to place the order and enable the PDF download.</p>');
+		});
+	}
+	function poLineRows() {
+		return cache.pol.map(function (l, i) {
+			return '<div class="pl"><input list="poitems" data-pl="item" data-i="' + i + '" value="' + esc(l.item) + '" placeholder="Item code or name" aria-label="Item"><input data-pl="desc" data-i="' + i + '" value="' + esc(l.desc) + '" placeholder="Description or specification" aria-label="Description"><input type="number" min="1" data-pl="qty" data-i="' + i + '" value="' + esc(l.qty) + '" aria-label="Quantity"><input type="number" min="0" data-pl="rate" data-i="' + i + '" value="' + esc(l.rate) + '" placeholder="Rate" aria-label="Rate"><input type="number" min="0" max="100" data-pl="disc" data-i="' + i + '" value="' + esc(l.disc) + '" placeholder="Disc %" aria-label="Discount percent"><button class="btn sm" data-pdel="' + i + '" aria-label="Remove line">x</button></div>';
+		}).join("");
+	}
+	function poTotals() {
+		var sub = 0;
+		cache.pol.forEach(function (l) { sub += (Number(l.qty) || 0) * (Number(l.rate) || 0) * (1 - (Number(l.disc) || 0) / 100); });
+		var rate = cache.pod.taxrate[val("pdtax")] || 0, tax = sub * rate / 100;
+		var el = document.getElementById("pototals");
+		if (el) el.innerHTML = '<div><span>Sub total</span><span>' + esc(money(sub)) + "</span></div><div><span>Tax" + (rate ? " (" + rate + "%)" : "") + "</span><span>" + esc(money(tax)) + "</span></div><div><b>Estimated total</b><b>" + esc(money(sub + tax)) + "</b></div>";
+	}
+	function poSupBox() {
+		var s = cache.pod.sup[val("pdsup")], el = document.getElementById("posupbox");
+		if (!el) return;
+		el.innerHTML = s ? "<b>" + esc(s.supplier_name) + "</b> " + pill(s.praxis_verified ? "Verified" : "Not verified") + "<br>" + esc(s.praxis_contact_person || "No contact person") + " " + esc(s.praxis_mobile || "") + "<br>GSTIN " + esc(s.praxis_gstin || "-") + ", PAN " + esc(s.praxis_pan || "-") + (s.praxis_verified ? "" : "<br><b>Not verified: you can place the order, but Accounts cannot pay invoices until the supplier is verified.</b>") : "";
+	}
+	function vOrderDirect() {
+		return api("praxiserp.api.get_po_form_data").then(function (d) {
+			renderSide("orders");
+			cache.pol = [{ item: "", desc: "", qty: 1, rate: "", disc: 0 }];
+			cache.pod = { sup: {}, items: {}, taxrate: {} };
+			d.suppliers.forEach(function (s) { cache.pod.sup[s.name] = s; });
+			d.items.forEach(function (x) { cache.pod.items[x.name] = x; });
+			d.taxes.forEach(function (t) { cache.pod.taxrate[t.name] = t.rate; });
+			var today = new Date().toISOString().slice(0, 10);
+			view.innerHTML = '<div class="head"><div><a href="#/orders" style="font-size:13px">Back to orders</a><h1>New purchase order</h1><p class="sub">An order placed without a material request.</p></div></div><div id="err"></div>' +
+				'<div class="card" style="max-width:980px"><h3>Supplier</h3><div class="row" style="margin-bottom:0"><div class="fld" style="flex:1 1 300px"><label for="pdsup">Supplier</label><select id="pdsup"><option value="">Select supplier</option>' + d.suppliers.map(function (s) { return '<option value="' + esc(s.name) + '">' + esc(s.supplier_name + (s.praxis_verified ? "" : " (not verified)")) + "</option>"; }).join("") + '</select></div><div class="fld" style="flex:1 1 300px"><label>Supplier details</label><div id="posupbox" style="font-size:13px;color:#5B6675">Choose a supplier to see their details.</div></div></div>' +
+				'<h3>Order</h3><div class="row" style="margin-bottom:0"><div class="fld" style="flex:1 1 160px"><label for="pddate">Order date</label><input id="pddate" type="date" value="' + today + '"></div><div class="fld" style="flex:1 1 160px"><label for="pdreq">Required by</label><input id="pdreq" type="date"></div><div class="fld" style="flex:1 1 220px"><label for="pdwh">Deliver to warehouse (stock items)</label><select id="pdwh">' + opts(d.warehouses, "None") + '</select></div><div class="fld" style="flex:1 1 220px"><label for="pdtax">GST or tax template</label><select id="pdtax"><option value="">No tax</option>' + d.taxes.map(function (t) { return '<option value="' + esc(t.name) + '">' + esc(t.name) + "</option>"; }).join("") + "</select></div></div>" +
+				'<datalist id="poitems">' + d.items.map(function (x) { return '<option value="' + esc(x.name) + '">' + esc(x.item_name) + "</option>"; }).join("") + '</datalist><h3>Items and price breakup</h3><div id="polines">' + poLineRows() + '</div><button class="btn sm" id="add-pline">Add line</button>' +
+				'<div class="card" style="margin-top:14px"><div class="tot" id="pototals"></div></div>' +
+				'<div class="fld" style="margin-top:14px"><label for="pdterms">Terms and conditions</label><textarea id="pdterms" rows="5">' + esc(d.default_terms) + '</textarea></div><button class="btn pri" id="save-direct-po">Save order as draft</button></div>';
+			poTotals();
+		});
+	}
+	function vInventory() {
+		return api("praxiserp.api.get_stock").then(function (list) {
+			renderSide("inventory");
+			cache.stock = list;
+			view.innerHTML = '<div class="head"><div><h1>Inventory</h1><p class="sub">Current stock by warehouse.</p></div></div><div class="fld" style="max-width:360px"><label for="sq">Search</label><input id="sq" placeholder="Item or warehouse"></div><div id="stockbox">' + stockTable("") + "</div>";
+		});
+	}
+	function stockTable(q) {
+		q = q.toLowerCase();
+		var rows = (cache.stock || []).filter(function (x) { return !q || (x.name + " " + x.warehouse).toLowerCase().indexOf(q) > -1; }).map(function (x) {
+			var low = x.safety_stock > 0 && x.qty <= x.safety_stock;
+			return '<div class="tr k6"><b>' + esc(x.name) + "<small>" + esc(x.code) + "</small></b><span>" + esc(x.warehouse) + '</span><b style="' + (low ? "color:#B91C1C" : "") + '">' + esc(x.qty) + " " + esc(x.uom) + "</b><span>" + (low ? "Low stock" : "") + "</span><span>" + esc(money(x.value)) + "</span></div>";
+		}).join("");
+		return table(5, ["Item", "Warehouse", "Quantity", "Alert", "Value"], rows, "k6");
+	}
+
+	/* ---------- invoices ---------- */
+	function invFlow(state) {
+		var names = ["Entered", "Owner acknowledges", "Director approves", "Accounts pays", "Paid"];
+		var cur = { Draft: 0, Rejected: 0, "Pending Acknowledgement": 1, "Pending Approval": 2, "Awaiting Payment": 3, Paid: 5 }[state] || 0;
+		return '<div class="flow">' + names.map(function (n, i) {
+			var c = ["#EDF0F4", "#5B6675", "#8A94A6"];
+			if (i < cur) c = ["#DCFCE7", "#166534", "#166534"];
+			else if (i === cur) c = state === "Rejected" ? ["#FEE2E2", "#B91C1C", "#B91C1C"] : ["#FEF3C7", "#92400E", "#B45309"];
+			return '<span style="background:' + c[0] + ";color:" + c[1] + '"><i style="background:' + c[2] + '"></i>' + n + "</span>";
+		}).join("") + "</div>";
+	}
+	function invRows() {
+		var q = cache.iq.toLowerCase(), f = cache.ifilter;
+		var map = { draft: "Draft", ack: "Pending Acknowledgement", waiting: "Pending Approval", pay: "Awaiting Payment", paid: "Paid", rejected: "Rejected" };
+		var rows = cache.invoices.filter(function (r) {
+			return (f === "all" || (f === "approved" ? (r.state === "Awaiting Payment" || r.state === "Paid") : r.state === map[f])) && (!q || (r.name + " " + (r.supplier_name || r.supplier) + " " + (r.bill_no || "")).toLowerCase().indexOf(q) > -1);
+		});
+		if (!rows.length) return '<div class="empty">No invoices found.</div>';
+		return rows.map(function (r) {
+			return '<div class="tr n6"><a href="#/invoices/' + encodeURIComponent(r.name) + '">' + esc(r.name) + "</a><span>" + esc(r.supplier_name || r.supplier) + "</span><span>" + esc(r.bill_no || "") + "<small>" + esc(r.bill_date || "") + "</small></span><b>" + esc(money(r.grand_total)) + "</b>" + pill(r.state) + "<span>" + esc(r.by) + "</span></div>";
+		}).join("");
+	}
+	function vInvoices() {
+		return api("praxiserp.api.get_invoices").then(function (rows) {
+			cache.invoices = rows;
+			renderSide("invoices");
+			var chips = [["all", "All"], ["draft", "Draft"], ["ack", "Waiting acknowledgement"], ["waiting", "Waiting Director"], ["approved", "Director approved"], ["pay", "Awaiting payment"], ["paid", "Paid"], ["rejected", "Rejected"]].map(function (c) {
+				return '<button class="chip ' + (cache.ifilter === c[0] ? "on" : "") + '" data-ifilter="' + c[0] + '">' + c[1] + "</button>";
+			}).join("");
+			view.innerHTML = '<div class="head"><div><h1>Invoices</h1><p class="sub">Enter a supplier invoice, get it approved, and track payment.</p></div><a class="btn pri" style="display:inline-flex;align-items:center;text-decoration:none" href="#/invoices/new">New invoice</a></div>' +
+				'<div class="chips">' + chips + '</div><div class="fld" style="max-width:360px"><label for="iq">Search</label><input id="iq" value="' + esc(cache.iq) + '" placeholder="Invoice, supplier or bill number"></div>' +
+				'<div class="card"><div class="tw"><div class="tr n6 h"><span>Invoice</span><span>Supplier</span><span>Bill no and date</span><span>Amount</span><span>Status</span><span>Entered by</span></div><div id="invrows">' + invRows() + "</div></div></div>";
+		});
+	}
+	function lineRows() {
+		return cache.lines.map(function (l, i) {
+			var stock = l.kind === "stock";
+			var main = stock
+				? '<input list="itemdl" data-l="item" data-i="' + i + '" value="' + esc(l.item) + '" placeholder="Type item code or name" aria-label="Stock item">'
+				: '<input data-l="desc" data-i="' + i + '" value="' + esc(l.desc) + '" placeholder="Service or expense description" aria-label="Description">';
+			var extra = stock ? "" : '<div class="lnx"><label><input type="checkbox" data-l="log" data-i="' + i + '"' + (l.log ? " checked" : "") + '> This is a service: add to the service log</label>' + (l.log ? '<label>Next due <input type="date" data-l="due" data-i="' + i + '" value="' + esc(l.due) + '"></label>' : "") + "</div>";
+			return '<div class="lnb"><div class="ln"><select data-l="kind" data-i="' + i + '" aria-label="Line type"><option value="expense"' + (stock ? "" : " selected") + '>Service or expense</option><option value="stock"' + (stock ? " selected" : "") + '>Stock item (add to inventory)</option></select>' + main + '<input type="number" min="1" data-l="qty" data-i="' + i + '" value="' + esc(l.qty) + '" aria-label="Quantity"><input type="number" min="0" data-l="rate" data-i="' + i + '" value="' + esc(l.rate) + '" placeholder="Rate" aria-label="Rate"><button class="btn sm neg" data-ldel="' + i + '" aria-label="Remove line">x</button></div>' + extra + "</div>";
+		}).join("");
+	}
+	function lineTotal() {
+		return cache.lines.reduce(function (a, l) { return a + (Number(l.qty) || 0) * (Number(l.rate) || 0); }, 0);
+	}
+	function vInvoiceNew(editName) {
+		renderSide("invoices");
+		cache.invEdit = editName || null;
+		cache.invHasFiles = 0;
+		cache.lines = [{ kind: "expense", desc: "", item: "", qty: 1, rate: "", log: false, due: "" }];
+		return Promise.all([api("praxiserp.api.get_invoice_form_data"), editName ? api("praxiserp.api.get_invoice", { name: editName }) : Promise.resolve(null)]).then(function (res) {
+			var d = res[0], ex = res[1];
+			if (ex) {
+				if (!ex.can_edit) throw new Error("This invoice can no longer be edited.");
+				cache.invHasFiles = ex.attachments.length;
+				cache.lines = ex.lines.map(function (l) { return { kind: l.item ? "stock" : "expense", desc: l.desc, item: l.item || "", qty: l.qty, rate: l.rate, log: !!l.service, due: l.due || "" }; });
+				if (!cache.lines.length) cache.lines = [{ kind: "expense", desc: "", item: "", qty: 1, rate: "", log: false, due: "" }];
+			}
+			var sup = '<option value="">Select supplier</option>' + d.suppliers.map(function (s) { return '<option value="' + esc(s.name) + '">' + esc(s.supplier_name) + "</option>"; }).join("");
+			view.innerHTML = '<div class="head"><div><a href="#/invoices' + (ex ? "/" + encodeURIComponent(ex.name) : "") + '" style="font-size:13px">' + (ex ? "Back to invoice" : "Back to invoices") + "</a><h1>" + (ex ? "Edit " + esc(ex.name) : "New invoice") + '</h1><p class="sub">' + (ex ? "Correct the lines, rates or notes, then send it again." : "Use this for any supplier invoice, with or without a prior request.") + '</p></div></div><div id="err"></div>' +
+				'<div class="card" style="max-width:920px"><div class="row" style="margin-bottom:0"><div class="fld" style="flex:2 1 260px"><label for="vs">Supplier</label><select id="vs">' + sup + '</select></div><div class="fld" style="flex:1 1 180px"><label for="vb">Supplier bill number</label><input id="vb"></div><div class="fld" style="flex:1 1 160px"><label for="vd">Bill date</label><input id="vd" type="date"></div><div class="fld" style="flex:1 1 160px"><label for="vu">Payment due date</label><input id="vu" type="date"></div></div>' +
+				'<div class="row" style="margin-bottom:0"><div class="fld" style="flex:2 1 260px"><label for="va">Expense category</label><select id="va">' + opts(d.accounts, "Select expense account") + '</select></div><div class="fld" style="flex:2 1 260px"><label for="vt">Tax template (optional)</label><select id="vt">' + opts(d.tax_templates, "No tax added") + "</select></div></div>" +
+				'<div class="row" style="margin-bottom:0"><div class="fld" style="flex:1 1 260px"><label for="vw">Warehouse (needed only for stock items)</label><select id="vw">' + opts(d.warehouses, "Select warehouse") + '</select></div><div class="fld" style="flex:1 1 260px"><label for="vo">Owner of the work or product (will confirm before payment)</label><select id="vo">' + (d.users || []).map(function (u) { return '<option value="' + esc(u.name) + '"' + (u.name === ME.user ? " selected" : "") + ">" + esc(u.full_name || u.name) + "</option>"; }).join("") + '</select></div><div class="fld" style="flex:1 1 200px"><label for="vpt">Payment type</label><select id="vpt"><option value="">Select</option><option>Advance</option><option>Immediate</option><option>After service</option></select></div></div><datalist id="itemdl">' + d.stock_items.map(function (x) { cache.itemMap[x.name] = x; return '<option value="' + esc(x.name) + '">' + esc(x.item_name) + "</option>"; }).join("") + '</datalist>' +
+				'<div class="fld"><label>Invoice lines</label><div id="lines">' + lineRows() + '</div><div style="display:flex;justify-content:space-between;align-items:center"><button class="btn sm" id="add-line">Add line</button><span>Lines total (before tax): <b id="ltot">' + esc(money(0)) + '</b></span></div></div>' +
+				'<div class="fld"><label for="vr">Notes</label><textarea id="vr" rows="2" placeholder="Anything the approver should know"></textarea></div>' +
+				'<div class="fld"><label for="vf">Invoice copy (PDF or photo). Required to submit.' + (ex && ex.attachments.length ? " " + ex.attachments.length + " file(s) already attached; add more only if needed." : "") + '</label><input id="vf" type="file" multiple accept=".pdf,image/*"></div>' +
+				'<div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn" id="inv-draft">' + (ex ? "Save changes" : "Save as draft") + '</button><button class="btn pri" id="inv-submit">Submit for acknowledgement</button></div></div>';
+			if (ex) {
+				var set = function (id, v) { var e = document.getElementById(id); if (e && v) e.value = v; };
+				set("vs", ex.supplier_id); set("vb", ex.bill_no); set("vd", ex.bill_date); set("vu", ex.due_date);
+				set("va", ex.expense_account); set("vt", ex.tax_template); set("vw", ex.warehouse);
+				set("vo", ex.owner_id); set("vpt", ex.pay_type); set("vr", ex.remarks);
+				document.getElementById("ltot").textContent = money(lineTotal());
+			}
+		});
+	}
+	function uploadFile(docname, file) {
+		var fd = new FormData();
+		fd.append("file", file, file.name);
+		fd.append("is_private", "1");
+		fd.append("doctype", "Purchase Invoice");
+		fd.append("docname", docname);
+		return fetch("/api/method/upload_file", { method: "POST", body: fd, headers: { "X-Frappe-CSRF-Token": CSRF, Accept: "application/json" }, credentials: "same-origin" }).then(function (r) {
+			if (!r.ok) throw new Error("Could not upload " + file.name);
+			return r.json();
+		});
+	}
+	function uploadAll(docname, files) {
+		var chain = Promise.resolve();
+		Array.prototype.forEach.call(files, function (f) { chain = chain.then(function () { return uploadFile(docname, f); }); });
+		return chain;
+	}
+	function saveInvoice(submit) {
+		var err = document.getElementById("err");
+		err.innerHTML = "";
+		var files = document.getElementById("vf").files;
+		var data = {
+			supplier: val("vs"), bill_no: val("vb"), bill_date: val("vd"), due_date: val("vu"),
+			expense_account: val("va"), tax_template: val("vt"), remarks: val("vr"), warehouse: val("vw"), owner_user: val("vo"), pay_type: val("vpt"),
+			lines: cache.lines.filter(function (l) { return (l.kind === "stock" ? l.item : l.desc) && l.rate; }).map(function (l) {
+				return { kind: l.kind, description: l.desc, item_code: l.item, qty: l.qty, rate: l.rate, log: l.log ? 1 : 0, due: l.due };
+			})
+		};
+		var hasStock = data.lines.some(function (l) { return l.kind === "stock"; });
+		var msg = !data.supplier ? "Choose a supplier." : !data.expense_account ? "Choose an expense category." : (hasStock && !data.warehouse) ? "Choose the warehouse for the stock items." : !data.lines.length ? "Add at least one line with a description and rate." : (submit && !files.length && !cache.invHasFiles) ? "Attach a copy of the invoice to submit it." : "";
+		if (msg) { err.innerHTML = '<div class="err">' + esc(msg) + "</div>"; return; }
+		var btns = document.querySelectorAll("#inv-draft,#inv-submit");
+		btns.forEach(function (b) { b.disabled = true; });
+		var name;
+		var save = cache.invEdit
+			? api("praxiserp.api.update_invoice", { name: cache.invEdit, data: JSON.stringify(data) }, true)
+			: api("praxiserp.api.create_invoice", { data: JSON.stringify(data) }, true);
+		save.then(function (n) {
+			name = n;
+			return uploadAll(n, files);
+		}).then(function () {
+			return submit ? api("praxiserp.api.invoice_action", { name: name, action: "Submit for Approval" }, true) : null;
+		}).then(function () {
+			toast(name + (submit ? " submitted: the owner will be asked to confirm the work" : " saved"));
+			location.hash = "#/invoices/" + encodeURIComponent(name);
+		}).catch(function (e) {
+			btns.forEach(function (b) { b.disabled = false; });
+			if (name) { toast("Saved as " + name + " but: " + e.message); location.hash = "#/invoices/" + encodeURIComponent(name); }
+			else err.innerHTML = '<div class="err">' + esc(e.message) + "</div>";
+		});
+	}
+	function vInvoiceDetail(name) {
+		return api("praxiserp.api.get_invoice", { name: name }).then(function (d) {
+			renderSide("invoices");
+			var editInv = d.can_edit ? '<a class="btn" style="display:inline-flex;align-items:center;text-decoration:none" href="#/invoices/edit/' + encodeURIComponent(d.name) + '">Edit invoice</a>' : "";
+			var btns = editInv + d.actions.filter(function (a) { return a !== "Mark as Paid" && !(d.can_edit && a === "Revise"); }).map(function (a) {
+				var cls = a === "Reject" ? "btn neg" : (a === "Approve" || a === "Submit for Approval" ? "btn pri" : "btn");
+				return '<button class="' + cls + '" data-ido="' + esc(a) + '" data-name="' + esc(d.name) + '">' + esc({ "Submit for Approval": "Submit for acknowledgement" }[a] || a) + "</button>";
+			}).join("");
+			var lines = d.lines.map(function (l) {
+				return '<div class="tr c4" style="min-width:520px"><span>' + esc(l.desc) + "<small>" + esc(l.account || "") + "</small></span><span>" + esc(l.rate) + "</span><span>" + esc(l.qty) + "</span><b>" + esc(money(l.amount)) + "</b></div>";
+			}).join("");
+			var taxes = d.taxes.map(function (t) { return '<div class="li"><span>' + esc(t.desc) + "</span><b>" + esc(money(t.amount)) + "</b></div>"; }).join("");
+			var files = d.attachments.length ? d.attachments.map(function (f) {
+				return '<div class="file"><span>' + esc(f.file_name) + '<small style="display:block;color:#5B6675">' + esc(f.by) + ", " + esc(f.when) + '</small></span><a href="' + esc(f.url) + '" target="_blank" rel="noopener" download>Download</a></div>';
+			}).join("") : '<div class="empty">No invoice copy attached yet.</div>';
+			var editable = d.state === "Draft" || d.state === "Rejected";
+			var up = editable ? '<div class="fld" style="margin-top:10px"><label for="af">Add another file</label><input id="af" type="file" multiple accept=".pdf,image/*"></div><button class="btn sm" id="att-file" data-name="' + esc(d.name) + '">Upload</button>' : "";
+			var pays = d.payments.map(function (p) { return '<div class="li"><span>' + esc(p.name) + " on " + esc(p.date) + "<br><small>" + esc(p.mode || "") + (p.ref ? ", ref " + esc(p.ref) : "") + " <a href=\"/api/method/praxiserp.api.payment_pdf?name=" + encodeURIComponent(p.name) + "\">Receipt</a></small></span><b>" + esc(money(p.amount)) + "</b></div>"; }).join("");
+			var payBox = "";
+			if (d.state === "Awaiting Payment" && !d.supplier_verified) {
+				payBox = '<div class="card" style="margin-bottom:14px;border-color:#FCD34D"><h3>Payment blocked: supplier not verified</h3><p class="sub">Only verified suppliers can be paid. <a href="#/suppliers/' + encodeURIComponent(d.supplier_id) + '">Open the supplier</a> and ask Accounts to verify the PAN and bank details.</p></div>';
+			} else if (d.state === "Awaiting Payment" && hasRole("Accounts User", "Accounts Manager", "System Manager")) {
+				payBox = '<div class="card" style="margin-bottom:14px;border-color:#BFDBFE"><h3>Record payment</h3><div class="row" style="margin-bottom:0"><div class="fld" style="flex:1 1 200px"><label for="pm">Mode of payment</label><select id="pm">' + opts(d.modes, "Select mode") + '</select></div><div class="fld" style="flex:1 1 200px"><label for="pr">Reference or UTR number</label><input id="pr"></div><div class="fld" style="flex:1 1 160px"><label for="pd">Payment date</label><input id="pd" type="date"></div></div><button class="btn pri" id="pay-inv" data-name="' + esc(d.name) + '">Record payment and mark as paid</button></div>';
+			}
+			var act = d.activity.map(function (a) { return '<div class="li" style="flex-direction:column;gap:2px"><b>' + esc(a.what) + '</b><span style="color:#5B6675">' + esc(a.who) + ", " + esc(a.when) + "</span></div>"; }).join("");
+			var ackBox = "";
+			if (d.can_ack) {
+				ackBox = '<div class="card" style="margin-bottom:14px;border-color:#FDBA74"><h3>Please confirm before payment</h3><p class="sub">You are named as the owner of this work or product' + (d.pay_type ? ". Payment type: " + esc(d.pay_type) : "") + '. Tell us whether it is done and how it went. After you confirm, it goes to the Director for approval.</p><div id="ackerr"></div>' +
+					'<div class="row" style="margin-bottom:0"><div class="fld" style="flex:1 1 220px"><label for="ak_w">Work status</label><select id="ak_w"><option value="">Select</option><option>Complete</option><option>Pending</option></select></div><div class="fld" style="flex:1 1 220px"><label for="ak_s">Satisfaction</label><select id="ak_s"><option value="">Select</option><option>Great</option><option>Good</option><option>Average</option><option>Bad</option></select></div><div class="fld" style="flex:1 1 220px"><label>Checked by</label><input value="' + esc(ME.full_name || ME.user) + '" readonly></div></div>' +
+					'<div class="fld"><label for="ak_n">Description (required if the rating is Bad)</label><textarea id="ak_n" rows="2" placeholder="What was delivered, and anything the Director should know"></textarea></div><button class="btn pri" id="ack-confirm" data-name="' + esc(d.name) + '">Confirm for payment</button></div>';
+			} else if (d.state === "Pending Acknowledgement") {
+				ackBox = '<div class="card" style="margin-bottom:14px;border-color:#FDBA74"><h3>Waiting for ' + esc(d.owner) + " to confirm</h3><p class=\"sub\">The owner of this work or product must confirm it is done before the invoice goes to the Director.</p></div>";
+			} else if (d.ack && d.ack.work_done) {
+				var flag = (d.ack.work_done === "Pending" || d.ack.satisfaction === "Bad");
+				ackBox = '<div class="card" style="margin-bottom:14px;' + (flag ? "border-color:#FCA5A5" : "") + '"><h3>Acknowledged by the owner</h3>' + (flag ? '<p class="sub" style="color:#B91C1C"><b>Check before approving: ' + (d.ack.work_done === "Pending" ? "work is still pending" : "") + (d.ack.work_done === "Pending" && d.ack.satisfaction === "Bad" ? " and " : "") + (d.ack.satisfaction === "Bad" ? "rated Bad" : "") + ".</b></p>" : "") +
+					'<div class="grid2"><div><small>Work status</small>' + pill(d.ack.work_done) + "</div><div><small>Satisfaction</small>" + pill(d.ack.satisfaction) + "</div><div><small>Checked by</small>" + esc(d.ack.by || d.owner) + "</div><div><small>Checked on</small>" + esc(d.ack.on || "-") + "</div><div><small>Payment type</small>" + esc(d.pay_type || "-") + '</div></div><div style="margin-top:12px;font-size:12px;color:#5B6675">Description</div><div style="font-size:14px;white-space:pre-wrap">' + esc(d.ack.note || "None") + "</div></div>";
+			}
+			view.innerHTML = '<div class="head"><div><a href="#/invoices" style="font-size:13px">Back to invoices</a><h1>' + esc(d.name) + " " + pill(d.state) + '</h1></div><div style="display:flex;gap:10px;flex-wrap:wrap">' + btns + '</div></div><div id="err"></div>' + invFlow(d.state) + ackBox + payBox +
+				'<div class="row"><div style="flex:2 1 520px;min-width:0;display:flex;flex-direction:column;gap:14px">' +
+				'<div class="card"><h3>Invoice details</h3><div class="grid2"><div><small>Supplier</small>' + esc(d.supplier) + "</div><div><small>Supplier bill no</small>" + esc(d.bill_no || "-") + "</div><div><small>Bill date</small>" + esc(d.bill_date || "-") + "</div><div><small>Payment due</small>" + esc(d.due_date || "-") + "</div><div><small>Entered by</small>" + esc(d.by) + "</div><div><small>Owner of the work or product</small>" + esc(d.owner) + '</div></div><div style="margin-top:14px;font-size:12px;color:#5B6675">Notes</div><div style="font-size:14px;margin-top:3px">' + esc(d.remarks || "None") + "</div></div>" +
+				'<div class="card"><h3>Lines</h3><div class="tw"><div class="tr c4 h" style="min-width:520px"><span>Description</span><span>Rate</span><span>Qty</span><span>Amount</span></div>' + lines + "</div>" + taxes + '<div class="li"><span>Total</span><b>' + esc(money(d.grand_total)) + '</b></div><div class="li"><span>Outstanding</span><b>' + esc(money(d.outstanding)) + "</b></div></div>" +
+				(pays ? '<div class="card"><h3>Payments</h3>' + pays + "</div>" : "") + "</div>" +
+				'<div style="flex:1 1 280px;min-width:0;display:flex;flex-direction:column;gap:14px"><div class="card"><h3>Invoice copy</h3>' + files + up + '</div><div class="card"><h3>Activity</h3>' + act + "</div></div></div>";
+		});
+	}
+
+	function payRows() {
+		var d = cache.pay, tab = cache.ptab || "due";
+		if (tab === "due") {
+			return table(7, ["Supplier", "Invoice", "Due", "Amount", "Bank account", "Status", ""], d.to_pay.map(function (r) {
+				return '<div class="tr q7"><b>' + esc(r.supplier_name || r.supplier) + '</b><span><a href="#/invoices/' + encodeURIComponent(r.name) + '">' + esc(r.name) + "</a><small>" + esc(r.bill_no || "") + "</small></span><span" + (r.overdue ? ' style="color:#B91C1C;font-weight:600"' : "") + ">" + esc(r.due_date || "-") + (r.overdue ? "<small>Overdue</small>" : "") + "</span><b>" + esc(money(r.outstanding_amount)) + "</b><span>" + (r.bank ? esc(r.holder) + "<small>" + esc(r.bank) + "</small>" : "<small>Not added</small>") + "</span>" +
+					pill(r.verified ? "Verified" : "Not verified") + (r.verified ? '<button class="btn sm pri" data-paynow="' + esc(r.name) + '">Pay</button>' : '<a href="#/suppliers/' + encodeURIComponent(r.supplier) + '">Verify</a>') + "</div>";
+			}).join(""), "q7");
+		}
+		return table(8, ["Payment", "Supplier", "Date", "Mode and reference", "Invoices", "Amount", "Tally", ""], d.paid.map(function (p) {
+			return '<div class="tr q8"><b>' + esc(p.name) + "</b><span>" + esc(p.party_name || p.party) + "</span><span>" + esc(p.posting_date) + "</span><span>" + esc(p.mode_of_payment || "") + "<small>" + esc(p.reference_no || "") + "</small></span><span>" + esc(p.invoices || "") + "</span><b>" + esc(money(p.paid_amount)) + "</b><span>" + esc(p.tally) + '</span><a href="/api/method/praxiserp.api.payment_pdf?name=' + encodeURIComponent(p.name) + '">Receipt</a></div>';
+		}).join(""), "q8");
+	}
+	function payCard(name) {
+		var r = cache.pay.to_pay.filter(function (x) { return x.name === name; })[0];
+		if (!r) return "";
+		return '<div class="card" style="margin-bottom:14px;border-color:#BFDBFE"><h3>Pay ' + esc(r.supplier_name || r.supplier) + " " + esc(money(r.outstanding_amount)) + '</h3><p class="sub">Invoice ' + esc(r.name) + (r.bill_no ? ", bill " + esc(r.bill_no) : "") + ". Transfer to: <b>" + esc(r.holder || "-") + "</b>, " + esc(r.bank || "no bank details") + '</p><div class="row" style="margin-bottom:0"><div class="fld" style="flex:1 1 200px"><label for="pm">Mode of payment</label><select id="pm">' + opts(cache.pay.modes, "Select mode") + '</select></div><div class="fld" style="flex:1 1 220px"><label for="pr">Reference or UTR number</label><input id="pr"></div><div class="fld" style="flex:1 1 160px"><label for="pd">Payment date</label><input id="pd" type="date" value="' + new Date().toISOString().slice(0, 10) + '"></div></div><div style="display:flex;gap:10px"><button class="btn pri" id="pay-confirm" data-name="' + esc(r.name) + '">Confirm payment</button><button class="btn" id="pay-cancel">Cancel</button></div></div>';
+	}
+	function vPayments() {
+		return api("praxiserp.api.get_payments_data").then(function (d) {
+			renderSide("payments");
+			cache.pay = d;
+			var k = d.kpis;
+			var cards = [
+				["Ready to pay", money(k.due_amount), k.due_count + " invoices from verified suppliers", ""],
+				["Overdue", k.overdue, k.overdue ? "Pay these first" : "Nothing overdue", k.overdue ? "warn" : ""],
+				["Blocked", money(k.blocked_amount), k.blocked_count + " invoices: supplier not verified", k.blocked_count ? "warn" : ""],
+				["Paid this month", money(k.paid_month), "Receipts below", ""]
+			].map(function (c) { return '<div class="kpi ' + c[3] + '"><div class="n">' + esc(c[0]) + '</div><div class="v">' + esc(c[1]) + '</div><div class="t">' + esc(c[2]) + "</div></div>"; }).join("");
+			var msg = cache.paidmsg ? '<div class="card" style="margin-bottom:14px;border-color:#86EFAC"><b>Payment ' + esc(cache.paidmsg) + ' recorded.</b> <a href="/api/method/praxiserp.api.payment_pdf?name=' + encodeURIComponent(cache.paidmsg) + '">Download receipt</a></div>' : "";
+			cache.paidmsg = "";
+			view.innerHTML = '<div class="head"><div><h1>Payments</h1><p class="sub">Pay approved invoices to verified suppliers and download receipts.</p></div></div><div id="err"></div>' + msg + '<div class="kpis">' + cards + '</div><div id="paycard"></div>' +
+				'<div class="chips"><button class="chip ' + ((cache.ptab || "due") === "due" ? "on" : "") + '" data-ptab="due">To pay (' + d.to_pay.length + ')</button><button class="chip ' + (cache.ptab === "paid" ? "on" : "") + '" data-ptab="paid">Paid (' + d.paid.length + ')</button></div><div id="paybox">' + payRows() + "</div>";
+		});
+	}
+
+	function tallyStatusHtml(st) {
+		if (!st || !st.state) return '<p class="sub">No import has been run yet.</p>';
+		var h = "<b>" + esc(st.state === "done" ? "Finished" : st.state === "failed" ? "Failed" : "Running") + "</b>: " + esc(st.message || "") + (st.total ? " (" + esc(st.done || 0) + " of " + esc(st.total) + ")" : "");
+		if (st.state === "done") h += "<br>Suppliers added: <b>" + esc(st.suppliers) + "</b>. Expense accounts added: <b>" + esc(st.expenses) + "</b>. Already in ERP and skipped: <b>" + esc(st.skipped) + "</b>.";
+		if (st.errors && st.errors.length) h += '<br><small>Problems: ' + st.errors.map(esc).join("; ") + "</small>";
+		return '<p class="sub">' + h + "</p>";
+	}
+	function vTally() {
+		return api("praxiserp.api.tally_get_settings").then(function (s) {
+			renderSide("tally");
+			cache.tally = s;
+			var ro = s.can_edit ? "" : " disabled";
+			view.innerHTML = '<div class="head"><div><h1>Tally</h1><p class="sub">Connect to TallyPrime and bring in supplier and expense names.</p></div></div><div id="err"></div>' +
+				'<div class="card" style="margin-bottom:14px;border-color:#86EFAC"><b>Read-only.</b> Everything on this page only reads from Tally. Nothing is written, changed or deleted in your Tally books. Names are copied into ERPNext, never the other way round.</div>' +
+				'<div class="card" style="margin-bottom:14px;max-width:900px"><h3>Connection</h3><div class="row" style="margin-bottom:0"><div class="fld" style="flex:1 1 200px"><label for="th">Tally server address</label><input id="th" value="' + esc(s.host) + '"' + ro + '></div><div class="fld" style="flex:0 1 110px"><label for="tp">Port</label><input id="tp" type="number" value="' + esc(s.port) + '"' + ro + '></div><div class="fld" style="flex:2 1 320px"><label for="tc">Tally company (exact name)</label><input id="tc" list="tcos" value="' + esc(s.company) + '"' + ro + '><datalist id="tcos"></datalist></div></div>' +
+				'<div class="row" style="margin-bottom:0"><div class="fld" style="flex:1 1 260px"><label for="tsr">Supplier groups in Tally</label><input id="tsr" value="' + esc(s.supplier_roots) + '"' + ro + '></div><div class="fld" style="flex:1 1 260px"><label for="ter">Expense groups in Tally</label><input id="ter" value="' + esc(s.expense_roots) + '"' + ro + '></div></div>' +
+				'<div class="fld" style="max-width:420px"><label for="tsk">Groups not imported as suppliers (one per line)</label><textarea id="tsk" rows="2"' + ro + ">" + esc(s.skip_groups) + '</textarea></div>' +
+				'<div style="display:flex;gap:10px;flex-wrap:wrap">' + (s.can_edit ? '<button class="btn" id="tally-save">Save settings</button>' : "") + '<button class="btn pri" id="tally-test">Test connection</button></div><div id="tally-test-out" style="margin-top:12px;font-size:14px"></div></div>' +
+				'<div class="card" style="max-width:900px"><h3>Import names from Tally</h3><p class="sub">Copies supplier and expense ledger names into ERPNext so invoices use the same names as Tally. Suppliers come in as not verified, with no bank details. Accounts verifies them before any payment.</p>' +
+				(s.can_edit ? '<button class="btn pri" id="tally-read">Read from Tally</button>' : '<p class="sub">Only Accounts Manager can import.</p>') + '<div id="tally-preview"></div><div id="tally-status" style="margin-top:12px">' + tallyStatusHtml(s.status) + "</div></div>";
+			if (s.status && s.status.state === "running") tallyPoll();
+		});
+	}
+	function tallyPoll() {
+		clearTimeout(cache.tpoll);
+		cache.tpoll = setTimeout(function () {
+			if (!document.getElementById("tally-status")) return;
+			api("praxiserp.api.tally_import_status").then(function (st) {
+				var el = document.getElementById("tally-status");
+				if (el) el.innerHTML = tallyStatusHtml(st);
+				if (st && st.state === "running") tallyPoll();
+			});
+		}, 3000);
+	}
+	function tallySettingsData() {
+		return { host: val("th"), port: val("tp"), company: val("tc"), supplier_roots: val("tsr"), expense_roots: val("ter"), skip_groups: val("tsk") };
+	}
+	function tallyPreviewHtml(p) {
+		var sg = p.supplier_groups.map(function (g, i) {
+			return '<label style="display:flex;gap:8px;align-items:center;padding:5px 0"><input type="checkbox" data-tsg="' + esc(g.name) + '"' + (g.default_on ? " checked" : "") + "> <b>" + esc(g.name) + "</b> " + esc(g.count) + " ledgers, " + esc(g.new) + " new</label>";
+		}).join("");
+		var ex = p.expenses.map(function (e) {
+			return '<label style="display:flex;gap:8px;align-items:center;padding:3px 0;font-size:13px"><input type="checkbox" data-tex="' + esc(e.name) + '"' + (e.exists ? " disabled" : " checked") + "> " + esc(e.label) + (e.exists ? ' <small>(already in ERP)</small>' : "") + "</label>";
+		}).join("");
+		return '<div style="margin-top:14px"><p class="sub">Company <b>' + esc(p.company) + "</b>: " + esc(p.total_ledgers) + ' ledgers found.</p><h3>Suppliers</h3>' + sg + '<h3 style="margin-top:14px">Expense ledgers (these become the expense category list on invoices)</h3><div style="max-height:260px;overflow:auto;border:1px solid #EDF0F4;border-radius:8px;padding:8px 12px">' + ex + '</div><div style="margin-top:12px"><button class="btn pri" id="tally-import">Import selected into ERP</button></div></div>';
+	}
+	function vServices() {
+		return api("praxiserp.api.get_service_logs").then(function (list) {
+			renderSide("services");
+			cache.services = list;
+			var chips = [["all", "All"], ["overdue", "Overdue"], ["soon", "Due in 30 days"]].map(function (c) {
+				return '<button class="chip ' + (c[0] === "all" ? "on" : "") + '" data-sfilter="' + c[0] + '">' + c[1] + "</button>";
+			}).join("");
+			view.innerHTML = '<div class="head"><div><h1>Service log</h1><p class="sub">Recurring services such as pest control and annual maintenance, created when an invoice is approved.</p></div></div><div class="chips">' + chips + '</div><div id="svcbox">' + svcTable("all") + "</div>";
+		});
+	}
+	function svcTable(f) {
+		var rows = (cache.services || []).filter(function (r) { return f === "all" || r.when === f; }).map(function (r) {
+			var col = r.when === "overdue" ? "#B91C1C" : r.when === "soon" ? "#B45309" : "#1B2430";
+			return '<div class="tr s6"><b>' + esc(r.service_name) + "</b><span>" + esc(r.supplier_name || r.supplier || "") + "</span><span>" + esc(r.service_date || "") + '</span><b style="color:' + col + '">' + esc(r.next_due_date || "None") + "</b><b>" + esc(money(r.amount)) + '</b><a href="#/invoices/' + encodeURIComponent(r.invoice || "") + '">' + esc(r.invoice || "") + "</a></div>";
+		}).join("");
+		return table(6, ["Service", "Supplier", "Last done", "Next due", "Amount", "Invoice"], rows, "s6");
+	}
+
+	/* ---------- documents: download POs, invoices and bills from one place ---------- */
+	function docFiltered() {
+		var D = cache.docs || [], q = (cache.dq || "").toLowerCase().trim(), k = cache.dkind || "all", fr = cache.dfrom || "", to = cache.dto || "";
+		return D.filter(function (r) {
+			if (k !== "all" && r.kind !== k) return false;
+			if (fr && r.date < fr) return false;
+			if (to && r.date > to) return false;
+			if (!q) return true;
+			var hay = (r.name + " " + r.supplier + " " + r.ref + " " + r.state + " " + r.by).toLowerCase();
+			return q.split(/\s+/).every(function (w) { return hay.indexOf(w) > -1; });
+		});
+	}
+	function docRows() {
+		var rows = docFiltered();
+		cache.dshown = rows.slice(0, 300).map(function (r) { return r.name; });
+		var cnt = document.getElementById("doccount");
+		if (cnt) cnt.textContent = "Showing " + Math.min(rows.length, 300) + " of " + rows.length + " matching (" + (cache.docs || []).length + " in total)" + (rows.length > 300 ? ". Narrow the search to see the rest." : "");
+		if (!rows.length) return '<div class="empty">No documents match.</div>';
+		cache.dsel = cache.dsel || {};
+		return rows.slice(0, 300).map(function (r) {
+			var pdf = r.kind === "po" ? "praxiserp.api.po_pdf" : "praxiserp.api.invoice_pdf";
+			var dl = '<a class="btn sm" style="text-decoration:none" href="/api/method/' + pdf + "?name=" + encodeURIComponent(r.name) + '">PDF</a> ' +
+				(r.files || []).map(function (f) { return '<a class="btn sm" style="text-decoration:none" href="' + esc(f.url) + '" target="_blank" rel="noopener" title="' + esc(f.name) + '">Bill: ' + esc(String(f.name).length > 18 ? String(f.name).slice(0, 16) + "..." : f.name) + "</a> "; }).join("");
+			if (r.kind === "inv" && !(r.files || []).length) dl += '<small style="color:#B45309">No bill uploaded</small>';
+			var link = r.kind === "po" ? "#/orders/" : "#/invoices/";
+			return '<div class="tr d8"><input type="checkbox" data-dsel="' + esc(r.name) + '"' + (cache.dsel[r.name] ? " checked" : "") + ' aria-label="Select ' + esc(r.name) + '"><span>' + (r.kind === "po" ? "Purchase order" : "Invoice") + '</span><a href="' + link + encodeURIComponent(r.name) + '">' + esc(r.name) + (r.ref ? "<small>Bill " + esc(r.ref) + "</small>" : "") + "</a><span>" + esc(r.supplier) + "</span><span>" + esc(r.date) + "</span><b>" + esc(money(r.amount)) + "</b>" + pill(r.state) + '<span style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">' + dl + "</span></div>";
+		}).join("");
+	}
+	function docSelCount() {
+		var n = Object.keys(cache.dsel || {}).filter(function (k) { return cache.dsel[k]; }).length;
+		var b = document.getElementById("dzip");
+		if (b) { b.textContent = n ? "Download selected (" + n + ") as ZIP" : "Download selected as ZIP"; b.disabled = !n; }
+	}
+	function vDocuments() {
+		return api("praxiserp.api.get_documents").then(function (list) {
+			cache.docs = list;
+			cache.dsel = {};
+			renderSide("documents");
+			var chips = [["all", "All"], ["po", "Purchase orders"], ["inv", "Invoices and bills"]].map(function (c) {
+				return '<button class="chip ' + ((cache.dkind || "all") === c[0] ? "on" : "") + '" data-dkind="' + c[0] + '">' + c[1] + "</button>";
+			}).join("");
+			view.innerHTML = '<div class="head"><div><h1>Documents</h1><p class="sub">Download purchase orders, invoices and uploaded bills from one place. Tick several and download them together as a ZIP (up to 40 at a time).</p></div><button class="btn pri" id="dzip" disabled>Download selected as ZIP</button></div>' +
+				'<div class="chips">' + chips + '</div>' +
+				'<div class="row" style="margin-bottom:0"><div class="fld" style="flex:2 1 280px;max-width:420px"><label for="dq">Search</label><input id="dq" type="search" autocomplete="off" value="' + esc(cache.dq || "") + '" placeholder="Number, supplier, bill number, status or person"></div>' +
+				'<div class="fld" style="flex:0 1 170px"><label for="dfrom">From date</label><input id="dfrom" type="date" value="' + esc(cache.dfrom || "") + '"></div><div class="fld" style="flex:0 1 170px"><label for="dto">To date</label><input id="dto" type="date" value="' + esc(cache.dto || "") + '"></div></div>' +
+				'<p class="sub" id="doccount" style="margin:-2px 0 10px"></p>' +
+				'<div class="card"><div class="tw"><div class="tr d8 h"><span><input type="checkbox" id="dall" aria-label="Select all shown"></span><span>Type</span><span>Number</span><span>Supplier</span><span>Date</span><span>Amount</span><span>Status</span><span>Download</span></div><div id="docrows"></div></div></div>';
+			document.getElementById("docrows").innerHTML = docRows();
+		});
+	}
+
+	/* ---------- router and events ---------- */
+	function route() {
+		var h = (location.hash || "#/dashboard").replace(/^#\//, "").split("/");
+		var p;
+		renderSide(h[0] || "dashboard"); /* menu first, so it is there even if a page fails */
+		view.innerHTML = '<p class="sub">Loading...</p>';
+		if (h[0] === "requests" && h[1] === "new") p = vNew();
+		else if (h[0] === "requests" && h[1] === "edit" && h[2]) p = vNew(decodeURIComponent(h[2]));
+		else if (h[0] === "requests" && h[1]) p = vDetail(decodeURIComponent(h[1]));
+		else if (h[0] === "requests") p = vRequests();
+		else if (h[0] === "approvals") p = vApprovals();
+		else if (h[0] === "invoices" && h[1] === "new") p = vInvoiceNew();
+		else if (h[0] === "invoices" && h[1] === "edit" && h[2]) p = vInvoiceNew(decodeURIComponent(h[2]));
+		else if (h[0] === "invoices" && h[1]) p = vInvoiceDetail(decodeURIComponent(h[1]));
+		else if (h[0] === "invoices") p = vInvoices();
+		else if (h[0] === "suppliers" && h[1] === "new") p = vSupplierForm();
+		else if (h[0] === "suppliers" && h[1]) p = vSupplierForm(decodeURIComponent(h[1]));
+		else if (h[0] === "suppliers") p = vSuppliers();
+		else if (h[0] === "items") p = vItems();
+		else if (h[0] === "orders" && h[1] === "new") p = vOrderNew();
+		else if (h[0] === "orders" && h[1] === "direct") p = vOrderDirect();
+		else if (h[0] === "orders" && h[1]) p = vOrderDetail(decodeURIComponent(h[1]));
+		else if (h[0] === "orders") p = vOrders();
+		else if (h[0] === "inventory") p = vInventory();
+		else if (h[0] === "services") p = vServices();
+		else if (h[0] === "documents") p = vDocuments();
+		else if (h[0] === "payments") p = vPayments();
+		else if (h[0] === "tally") p = vTally();
+		else p = vDashboard();
+		p.catch(function (e) { view.innerHTML = '<div class="err">' + esc(e.message) + "</div>"; });
+	}
+
+	function invAction(name, action) {
+		var reason = null;
+		if (action === "Reject") {
+			reason = window.prompt("Reason for rejection");
+			if (!reason) return;
+		}
+		api("praxiserp.api.invoice_action", { name: name, action: action, reason: reason }, true).then(function () {
+			toast(name + ": " + action + " done");
+			route();
+		}).catch(function (e) { var er = document.getElementById("err"); if (er) er.innerHTML = '<div class="err">' + esc(e.message) + "</div>"; else toast(e.message); });
+	}
+	function val(id) { var el = document.getElementById(id); return el ? el.value : ""; }
+	function saveForm(method, data, back) {
+		var err = document.getElementById("err");
+		err.innerHTML = "";
+		api("praxiserp.api." + method, { data: JSON.stringify(data) }, true).then(function (n) {
+			toast(n + " added");
+			if (location.hash === back) route(); else location.hash = back;
+		}).catch(function (e) { err.innerHTML = '<div class="err">' + esc(e.message) + "</div>"; });
+	}
+
+	function doAction(name, action) {
+		var reason = null;
+		if (action === "Reject") {
+			reason = window.prompt("Reason for rejection");
+			if (!reason) return;
+		}
+		api("praxiserp.api.do_action", { name: name, action: action, reason: reason }, true).then(function () {
+			toast(name + ": " + action + " done");
+			route();
+		}).catch(function (e) { toast("Not done: " + e.message); });
+	}
+
+	document.addEventListener("click", function (ev) {
+		var t = ev.target;
+		var b = t.closest ? t.closest("[data-do]") : null;
+		if (b) { doAction(b.dataset.name, b.dataset.do); return; }
+		var kp = t.closest("[data-kf]");
+		if (kp && kp.dataset.kt === "inv") cache.ifilter = kp.dataset.kf;
+		else if (kp && kp.dataset.kt === "req") cache.filter = kp.dataset.kf;
+		b = t.closest("[data-filter]");
+		if (b) {
+			cache.filter = b.dataset.filter;
+			document.querySelectorAll("[data-filter]").forEach(function (x) { x.classList.toggle("on", x === b); });
+			document.getElementById("reqrows").innerHTML = reqRows();
+			return;
+		}
+		if (t.id === "additem") { cache.items.push({ code: "", qty: 1, rate: "" }); document.getElementById("items").innerHTML = itemRows(); return; }
+		b = t.closest("[data-del]");
+		if (b) {
+			cache.items.splice(Number(b.dataset.del), 1);
+			if (!cache.items.length) cache.items.push({ code: "", qty: 1, rate: "" });
+			document.getElementById("items").innerHTML = itemRows();
+			return;
+		}
+		if (t.id === "check-sup") {
+			api("praxiserp.api.check_supplier_ids", { data: JSON.stringify(supData()) }, true).then(function (res) {
+				if (showChecks(res)) toast("Some details need attention"); else toast("Format and check digits look good");
+			}).catch(function (e) { document.getElementById("err").innerHTML = '<div class="err">' + esc(e.message) + "</div>"; });
+			return;
+		}
+		if (t.dataset && t.dataset.delfile) {
+			if (!window.confirm("Remove this file?")) return;
+			api("praxiserp.api.delete_supplier_file", { file: t.dataset.delfile }, true).then(function () { loadSupFiles(t.dataset.sup); }).catch(function (e) { toast(e.message); });
+			return;
+		}
+		if (t.id === "save-supplier") {
+			var sd = supData(), sn = t.dataset.name, er = document.getElementById("err");
+			er.innerHTML = "";
+			if (!sd.supplier_name) { er.innerHTML = '<div class="err">Supplier name is required.</div>'; return; }
+			if (!sn && !sd.supplier_group) { er.innerHTML = '<div class="err">Choose a supplier group.</div>'; return; }
+			var call = sn ? api("praxiserp.api.update_supplier", { name: sn, data: JSON.stringify(sd) }, true) : api("praxiserp.api.create_supplier", { data: JSON.stringify(sd) }, true);
+			var fl = document.getElementById("sf_files").files;
+			call.then(function (r) {
+				var nm = sn || r;
+				return uploadSupFiles(nm, fl);
+			}).then(function () { toast("Supplier saved"); location.hash = "#/suppliers"; }).catch(function (e) { er.innerHTML = '<div class="err">' + esc(e.message) + "</div>"; });
+			return;
+		}
+		if (t.id === "verify-sup" || t.id === "unverify-sup") {
+			var vm = t.id === "verify-sup" ? "verify_supplier" : "unverify_supplier";
+			if (t.id === "verify-sup" && !window.confirm("Confirm you have checked the PAN card and a cancelled cheque or bank statement for this supplier.")) return;
+			api("praxiserp.api." + vm, { name: t.dataset.name, notes: val("vn") }, true).then(function () { toast("Updated"); route(); })
+				.catch(function (e) { document.getElementById("err").innerHTML = '<div class="err">' + esc(e.message) + "</div>"; });
+			return;
+		}
+		if (t.id === "save-item") return saveForm("create_item", { item_code: val("ic"), item_name: val("in"), item_group: val("ig"), is_stock_item: val("it"), stock_uom: val("iu"), safety_stock: val("is") }, "#/items");
+		if (t.id === "save-po") {
+			var rates = {};
+			document.querySelectorAll("[data-rate]").forEach(function (x) { rates[x.dataset.rate] = x.value; });
+			var e2 = document.getElementById("err");
+			if (!val("por") || !val("pos")) { e2.innerHTML = '<div class="err">Choose a request and a supplier.</div>'; return; }
+			api("praxiserp.api.create_po_from_request", { request: val("por"), supplier: val("pos"), rates: JSON.stringify(rates) }, true).then(function (n) {
+				toast(n + " created");
+				location.hash = "#/orders/" + encodeURIComponent(n);
+			}).catch(function (e) { e2.innerHTML = '<div class="err">' + esc(e.message) + "</div>"; });
+			return;
+		}
+		if (t.id === "submit-po") {
+			api("praxiserp.api.submit_purchase_order", { name: t.dataset.name }, true).then(function () { toast("Order submitted"); route(); })
+				.catch(function (e) { document.getElementById("err").innerHTML = '<div class="err">' + esc(e.message) + "</div>"; });
+			return;
+		}
+		if (t.id === "ack-confirm") {
+			var ae = document.getElementById("ackerr");
+			ae.innerHTML = "";
+			t.disabled = true;
+			api("praxiserp.api.acknowledge_invoice", { name: t.dataset.name, data: JSON.stringify({ work_done: val("ak_w"), satisfaction: val("ak_s"), note: val("ak_n") }) }, true).then(function () {
+				toast("Confirmed. It now goes to the Director.");
+				route();
+			}).catch(function (e) { t.disabled = false; ae.innerHTML = '<div class="err">' + esc(e.message) + "</div>"; });
+			return;
+		}
+		b = t.closest("[data-ido]");
+		if (b) { invAction(b.dataset.name, b.dataset.ido); return; }
+		b = t.closest("[data-ifilter]");
+		if (b) {
+			cache.ifilter = b.dataset.ifilter;
+			document.querySelectorAll("[data-ifilter]").forEach(function (x) { x.classList.toggle("on", x === b); });
+			document.getElementById("invrows").innerHTML = invRows();
+			return;
+		}
+		b = t.closest("[data-dkind]");
+		if (b) {
+			cache.dkind = b.dataset.dkind;
+			document.querySelectorAll("[data-dkind]").forEach(function (x) { x.classList.toggle("on", x === b); });
+			document.getElementById("docrows").innerHTML = docRows();
+			return;
+		}
+		if (t.id === "dzip") {
+			var picked = Object.keys(cache.dsel || {}).filter(function (k) { return cache.dsel[k]; });
+			if (!picked.length) return;
+			if (picked.length > 40) { toast("Select 40 or fewer at a time"); return; }
+			window.location.href = "/api/method/praxiserp.api.download_documents?docs=" + encodeURIComponent(picked.join(","));
+			return;
+		}
+		b = t.closest("[data-supf]");
+		if (b) {
+			cache.sfil = b.dataset.supf;
+			document.querySelectorAll("[data-supf]").forEach(function (x) { x.classList.toggle("on", x === b); });
+			document.getElementById("suprows").innerHTML = supRows();
+			return;
+		}
+		b = t.closest("[data-sfilter]");
+		if (b) {
+			document.querySelectorAll("[data-sfilter]").forEach(function (x) { x.classList.toggle("on", x === b); });
+			document.getElementById("svcbox").innerHTML = svcTable(b.dataset.sfilter);
+			return;
+		}
+		b = t.closest("[data-ldel]");
+		if (b) {
+			cache.lines.splice(Number(b.dataset.ldel), 1);
+			if (!cache.lines.length) cache.lines.push({ kind: "expense", desc: "", item: "", qty: 1, rate: "", log: false, due: "" });
+			document.getElementById("lines").innerHTML = lineRows();
+			document.getElementById("ltot").textContent = money(lineTotal());
+			return;
+		}
+		if (t.id === "chk-edit") {
+			document.getElementById("chkbox").innerHTML = chkFields(cache.chk.c) + '<div style="display:flex;gap:10px"><button class="btn pri" id="chk-save">Save checklist</button><button class="btn" id="chk-cancel">Cancel</button></div>';
+			t.style.display = "none";
+			return;
+		}
+		if (t.id === "chk-cancel") { document.getElementById("chkbox").innerHTML = chkView(cache.chk.c); var eb = document.getElementById("chk-edit"); if (eb) eb.style.display = ""; return; }
+		if (t.id === "chk-save") {
+			api("praxiserp.api.update_checklist", { name: cache.chk.name, data: JSON.stringify(chkData()) }, true).then(function (c) {
+				cache.chk.c = c; document.getElementById("chkbox").innerHTML = chkView(c); var eb = document.getElementById("chk-edit"); if (eb) eb.style.display = ""; toast("Checklist saved");
+			}).catch(function (e) { document.getElementById("err").innerHTML = '<div class="err">' + esc(e.message) + "</div>"; });
+			return;
+		}
+		if (t.id === "tally-save" || t.id === "tally-test" || t.id === "tally-read") {
+			var te = document.getElementById("err"), out = document.getElementById("tally-test-out");
+			te.innerHTML = "";
+			var go = function () {
+				if (t.id === "tally-save") { toast("Settings saved"); return; }
+				if (t.id === "tally-test") {
+					out.innerHTML = "Testing...";
+					return api("praxiserp.api.tally_test").then(function (r) {
+						if (!r.ok) { out.innerHTML = '<div class="err">' + esc(r.message) + "</div>"; return; }
+						var dl = document.getElementById("tcos");
+						dl.innerHTML = (r.companies || []).map(function (c) { return '<option value="' + esc(c) + '">'; }).join("");
+						out.innerHTML = '<div class="card" style="border-color:#86EFAC">Connected: ' + esc(r.message) + ".<br>Companies open in Tally: " + ((r.companies || []).length ? (r.companies || []).map(function (c) { return '<button class="btn sm" data-tco="' + esc(c) + '">' + esc(c) + "</button>"; }).join(" ") : "<b>none. Ask Accounts to open the company in Tally.</b>") + (r.company ? "<br>" + (r.company_ok ? "Your chosen company is open." : '<b>Your chosen company "' + esc(r.company) + '" is not open in Tally.</b>') : "<br>Click a company above to use it.") + "</div>";
+					});
+				}
+				out.innerHTML = "Reading...";
+				return api("praxiserp.api.tally_preview").then(function (p) { out.innerHTML = ""; document.getElementById("tally-preview").innerHTML = tallyPreviewHtml(p); });
+			};
+			var p = cache.tally.can_edit ? api("praxiserp.api.tally_save_settings", { data: JSON.stringify(tallySettingsData()) }, true) : Promise.resolve();
+			p.then(go).catch(function (e) { te.innerHTML = '<div class="err">' + esc(e.message) + "</div>"; out.innerHTML = ""; });
+			return;
+		}
+		b = t.closest("[data-tco]");
+		if (b) { document.getElementById("tc").value = b.dataset.tco; var sb = document.getElementById("tally-save"); if (sb) sb.click(); return; }
+		if (t.id === "tally-import") {
+			var gs = [], es = [];
+			document.querySelectorAll("[data-tsg]").forEach(function (x) { if (x.checked) gs.push(x.dataset.tsg); });
+			document.querySelectorAll("[data-tex]").forEach(function (x) { if (x.checked && !x.disabled) es.push(x.dataset.tex); });
+			if (!gs.length && !es.length) { document.getElementById("err").innerHTML = '<div class="err">Select something to import.</div>'; return; }
+			if (!window.confirm("Add the selected suppliers and expense accounts to ERP? Tally is not changed.")) return;
+			t.disabled = true;
+			api("praxiserp.api.tally_import", { data: JSON.stringify({ groups: gs, expenses: es }) }, true).then(function () {
+				document.getElementById("tally-preview").innerHTML = "";
+				document.getElementById("tally-status").innerHTML = '<p class="sub"><b>Running</b>: started. This can take a few minutes.</p>';
+				tallyPoll();
+			}).catch(function (e) { t.disabled = false; document.getElementById("err").innerHTML = '<div class="err">' + esc(e.message) + "</div>"; });
+			return;
+		}
+		b = t.closest("[data-ptab]");
+		if (b) { cache.ptab = b.dataset.ptab; document.querySelectorAll("[data-ptab]").forEach(function (x) { x.classList.toggle("on", x === b); }); document.getElementById("paybox").innerHTML = payRows(); return; }
+		b = t.closest("[data-paynow]");
+		if (b) { document.getElementById("paycard").innerHTML = payCard(b.dataset.paynow); document.getElementById("paycard").scrollIntoView(); return; }
+		if (t.id === "pay-cancel") { document.getElementById("paycard").innerHTML = ""; return; }
+		if (t.id === "pay-confirm") {
+			if (!val("pm")) { document.getElementById("err").innerHTML = '<div class="err">Choose the mode of payment.</div>'; return; }
+			if (!window.confirm("Record this payment? It cannot be undone from here.")) return;
+			t.disabled = true;
+			api("praxiserp.api.pay_invoice", { name: t.dataset.name, mode_of_payment: val("pm"), reference_no: val("pr"), reference_date: val("pd") }, true).then(function (r) {
+				cache.paidmsg = r.payment_entry; cache.ptab = "paid"; route();
+			}).catch(function (e) { t.disabled = false; document.getElementById("err").innerHTML = '<div class="err">' + esc(e.message) + "</div>"; });
+			return;
+		}
+		if (t.id === "add-pline") { cache.pol.push({ item: "", desc: "", qty: 1, rate: "", disc: 0 }); document.getElementById("polines").innerHTML = poLineRows(); return; }
+		b = t.closest("[data-pdel]");
+		if (b) { cache.pol.splice(Number(b.dataset.pdel), 1); if (!cache.pol.length) cache.pol.push({ item: "", desc: "", qty: 1, rate: "", disc: 0 }); document.getElementById("polines").innerHTML = poLineRows(); poTotals(); return; }
+		if (t.id === "save-direct-po") {
+			var pe = document.getElementById("err");
+			pe.innerHTML = "";
+			var pd = { supplier: val("pdsup"), date: val("pddate"), required_by: val("pdreq"), warehouse: val("pdwh"), tax_template: val("pdtax"), terms: val("pdterms"),
+				lines: cache.pol.filter(function (l) { return l.item; }).map(function (l) { return { item_code: l.item, description: l.desc, qty: l.qty, rate: l.rate, disc: l.disc }; }) };
+			var pm = !pd.supplier ? "Choose a supplier." : !pd.required_by ? "Enter the required by date." : !pd.lines.length ? "Add at least one item." : pd.lines.some(function (l) { return !(Number(l.rate) > 0); }) ? "Enter a rate for every item." : "";
+			if (pm) { pe.innerHTML = '<div class="err">' + pm + "</div>"; return; }
+			api("praxiserp.api.create_direct_po", { data: JSON.stringify(pd) }, true).then(function (n) { toast(n + " saved as draft"); location.hash = "#/orders/" + encodeURIComponent(n); })
+				.catch(function (e) { pe.innerHTML = '<div class="err">' + e.message + "</div>"; });
+			return;
+		}
+		if (t.id === "add-line") { cache.lines.push({ kind: "expense", desc: "", item: "", qty: 1, rate: "", log: false, due: "" }); document.getElementById("lines").innerHTML = lineRows(); return; }
+		if (t.id === "inv-draft") return saveInvoice(false);
+		if (t.id === "inv-submit") return saveInvoice(true);
+		if (t.id === "att-file") {
+			var fl = document.getElementById("af").files;
+			if (!fl.length) return;
+			uploadAll(t.dataset.name, fl).then(function () { toast("File uploaded"); route(); }).catch(function (e) { toast(e.message); });
+			return;
+		}
+		if (t.id === "pay-inv") {
+			if (!val("pm")) { document.getElementById("err").innerHTML = '<div class="err">Choose a mode of payment.</div>'; return; }
+			api("praxiserp.api.pay_invoice", { name: t.dataset.name, mode_of_payment: val("pm"), reference_no: val("pr"), reference_date: val("pd") }, true)
+				.then(function () { toast("Payment recorded, invoice marked as paid"); route(); })
+				.catch(function (e) { document.getElementById("err").innerHTML = '<div class="err">' + esc(e.message) + "</div>"; });
+			return;
+		}
+		if (t.id === "savedraft") submitNew(false);
+		if (t.id === "savesubmit") submitNew(true);
+		if (t.id === "logout") api("logout", null, true).then(function () { location.href = "/login"; });
+	});
+
+	var timer = null;
+	document.addEventListener("input", function (ev) {
+		var t = ev.target;
+		if (t.id === "dq") { cache.dq = t.value; document.getElementById("docrows").innerHTML = docRows(); return; }
+		if (t.id === "sq") { cache.sq = t.value; document.getElementById("suprows").innerHTML = supRows(); return; }
+		if (t.id === "iq") { cache.iq = t.value; document.getElementById("invrows").innerHTML = invRows(); return; }
+		if (t.id === "pdsup") { poSupBox(); return; }
+		if (t.id === "pdtax") { poTotals(); return; }
+		if (t.dataset && t.dataset.pl) {
+			var pl = cache.pol[Number(t.dataset.i)], pk = t.dataset.pl;
+			pl[pk] = t.value;
+			if (pk === "item") {
+				var it = cache.pod.items[t.value];
+				if (it) {
+					if (!pl.desc) { pl.desc = it.item_name; var di = document.querySelector('[data-pl="desc"][data-i="' + t.dataset.i + '"]'); if (di) di.value = pl.desc; }
+					if (!pl.rate && it.last_purchase_rate) { pl.rate = it.last_purchase_rate; var ri = document.querySelector('[data-pl="rate"][data-i="' + t.dataset.i + '"]'); if (ri) ri.value = pl.rate; }
+				}
+			}
+			poTotals();
+			return;
+		}
+		if (t.dataset && t.dataset.l) {
+			var ln = cache.lines[Number(t.dataset.i)];
+			var k = t.dataset.l;
+			ln[k] = t.type === "checkbox" ? t.checked : t.value;
+			if (k === "kind" || k === "log") { document.getElementById("lines").innerHTML = lineRows(); }
+			if (k === "item") {
+				var hit2 = cache.itemMap[t.value];
+				if (hit2 && !ln.rate && hit2.last_purchase_rate) {
+					ln.rate = hit2.last_purchase_rate;
+					var rin = document.querySelector('[data-l="rate"][data-i="' + t.dataset.i + '"]');
+					if (rin) rin.value = ln.rate;
+				}
+			}
+			document.getElementById("ltot").textContent = money(lineTotal());
+			return;
+		}
+		if (t.id === "sq") { document.getElementById("stockbox").innerHTML = stockTable(t.value); return; }
+		if (t.id === "q") { cache.q = t.value; document.getElementById("reqrows").innerHTML = reqRows(); return; }
+		if (t.dataset && t.dataset.k) {
+			var row = cache.items[Number(t.dataset.i)];
+			row[t.dataset.k] = t.value;
+			if (t.dataset.k === "code") {
+				var hit = cache.itemMap[t.value];
+				if (hit && !row.rate && hit.last_purchase_rate) {
+					row.rate = hit.last_purchase_rate;
+					document.getElementById("items").innerHTML = itemRows();
+				}
+				clearTimeout(timer);
+				timer = setTimeout(function () {
+					api("praxiserp.api.search_items", { txt: t.value }).then(function (list) {
+						var dl = document.getElementById("dl");
+						if (!dl) return;
+						dl.innerHTML = list.map(function (x) {
+							cache.itemMap[x.name] = x;
+							return '<option value="' + esc(x.name) + '">' + esc(x.item_name) + "</option>";
+						}).join("");
+					});
+				}, 250);
+			}
+		}
+	});
+	document.addEventListener("change", function (ev) {
+		var t = ev.target;
+		if (t.id === "dfrom" || t.id === "dto") { cache[t.id] = t.value; document.getElementById("docrows").innerHTML = docRows(); return; }
+		if (t.dataset && t.dataset.dsel) { cache.dsel[t.dataset.dsel] = t.checked; docSelCount(); return; }
+		if (t.id === "dall") {
+			(cache.dshown || []).forEach(function (n) { cache.dsel[n] = t.checked; });
+			document.getElementById("docrows").innerHTML = docRows(); docSelCount(); return;
+		}
+		if (t.id === "sf_state") { fillCities(); return; }
+		if (t.id === "sf_msme") { msmeToggle(); return; }
+		if (t.id === "por") {
+			var box = document.getElementById("porates");
+			if (!t.value) { box.innerHTML = ""; return; }
+			api("praxiserp.api.get_request", { name: t.value }).then(function (r) {
+				box.innerHTML = (r.checklist ? '<div class="card" style="margin-bottom:14px;background:#F8FAFC"><h3>Checklist from the request</h3>' + chkView(r.checklist) + "</div>" : "") + '<div class="fld"><label>Rate for each item (rupees per unit)</label>' + r.items.map(function (i) {
+					return '<div class="irow" style="grid-template-columns:2fr 70px 130px"><span>' + esc(i.name) + '</span><span>x ' + esc(i.qty) + '</span><input type="number" min="0" data-rate="' + esc(i.code) + '" value="' + esc(i.rate || "") + '" aria-label="Rate for ' + esc(i.name) + '"></div>';
+				}).join("") + "</div>";
+			});
+		}
+	});
+	window.addEventListener("hashchange", route);
+
+	api("praxiserp.api.me").then(function (m) { ME = m; route(); }).catch(function (e) {
+		view.innerHTML = '<div class="err">' + esc(e.message) + "</div>";
+	});
+})();
+</script>
+{% endraw %}
+</body>
+</html>

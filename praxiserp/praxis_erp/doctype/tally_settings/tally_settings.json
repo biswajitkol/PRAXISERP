@@ -1,0 +1,31 @@
+{
+ "actions": [],
+ "creation": "2026-12-14 16:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": ["tally_host", "tally_port", "tally_company", "supplier_roots", "expense_roots", "skip_groups", "import_status"],
+ "fields": [
+  {"fieldname": "tally_host", "fieldtype": "Data", "label": "Tally server address", "default": "192.168.6.251"},
+  {"fieldname": "tally_port", "fieldtype": "Int", "label": "Tally port", "default": "9000"},
+  {"fieldname": "tally_company", "fieldtype": "Data", "label": "Tally company (exact name)"},
+  {"fieldname": "supplier_roots", "fieldtype": "Data", "label": "Supplier groups in Tally", "default": "Sundry Creditors"},
+  {"fieldname": "expense_roots", "fieldtype": "Data", "label": "Expense groups in Tally", "default": "Indirect Expenses, Direct Expenses"},
+  {"fieldname": "skip_groups", "fieldtype": "Small Text", "label": "Groups not imported as suppliers", "default": "Teching Staff\nNon Teching Staff"},
+  {"fieldname": "import_status", "fieldtype": "Small Text", "label": "Last import", "read_only": 1}
+ ],
+ "index_web_pages_for_search": 1,
+ "issingle": 1,
+ "links": [],
+ "modified": "2026-12-14 16:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Praxis ERP",
+ "name": "Tally Settings",
+ "owner": "Administrator",
+ "permissions": [
+  {"create": 1, "delete": 1, "read": 1, "role": "System Manager", "write": 1},
+  {"read": 1, "role": "Accounts Manager", "write": 1}
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

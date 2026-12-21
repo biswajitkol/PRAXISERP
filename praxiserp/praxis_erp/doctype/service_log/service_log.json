@@ -1,0 +1,34 @@
+{
+ "actions": [],
+ "autoname": "format:SVC-{YYYY}-{#####}",
+ "creation": "2026-12-11 10:30:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": ["service_name", "supplier", "invoice", "service_date", "amount", "next_due_date", "remarks"],
+ "fields": [
+  {"fieldname": "service_name", "fieldtype": "Data", "in_list_view": 1, "label": "Service", "reqd": 1},
+  {"fieldname": "supplier", "fieldtype": "Link", "in_list_view": 1, "label": "Supplier", "options": "Supplier"},
+  {"fieldname": "invoice", "fieldtype": "Link", "label": "Invoice", "options": "Purchase Invoice", "read_only": 1},
+  {"fieldname": "service_date", "fieldtype": "Date", "in_list_view": 1, "label": "Service date"},
+  {"fieldname": "amount", "fieldtype": "Currency", "label": "Amount"},
+  {"fieldname": "next_due_date", "fieldtype": "Date", "in_list_view": 1, "label": "Next due date"},
+  {"fieldname": "remarks", "fieldtype": "Small Text", "label": "Remarks"}
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-12-11 10:30:00.000000",
+ "modified_by": "Administrator",
+ "module": "Praxis ERP",
+ "name": "Service Log",
+ "owner": "Administrator",
+ "permissions": [
+  {"create": 1, "delete": 1, "email": 1, "export": 1, "print": 1, "read": 1, "report": 1, "role": "System Manager", "share": 1, "write": 1},
+  {"create": 1, "read": 1, "report": 1, "role": "Purchase Manager", "write": 1},
+  {"create": 1, "read": 1, "report": 1, "role": "Purchase User", "write": 1},
+  {"create": 1, "read": 1, "report": 1, "role": "Accounts Manager", "write": 1},
+  {"create": 1, "read": 1, "report": 1, "role": "Accounts User", "write": 1}
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

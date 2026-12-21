@@ -279,3 +279,24 @@ app_license = "mit"
 # List of apps whose translatable strings should be excluded from this app's translations.
 # ignore_translatable_strings_from = []
 
+
+# Praxis ERP
+doctype_js = {"Material Request": "public/js/material_request.js"}
+
+after_migrate = ["praxiserp.setup_invoice.setup"]
+
+doc_events = {
+	"Purchase Invoice": {
+		"on_submit": "praxiserp.services.on_invoice_submit",
+		"on_cancel": "praxiserp.services.on_invoice_cancel",
+	}
+}
+
+scheduler_events = {"daily": ["praxiserp.services.send_due_reminders"]}
+
+web_include_css = "/assets/praxiserp/css/praxis_login.css"
+
+
+get_website_user_home_page = "praxiserp.api.home_for"
+
+website_redirects = [{"source": "/", "target": "/praxis", "redirect_http_status": 302}]

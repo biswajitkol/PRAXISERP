@@ -1,0 +1,23 @@
+{
+ "creation": "2026-12-10 16:00:00.000000",
+ "docstatus": 0,
+ "doctype": "Page",
+ "idx": 0,
+ "modified": "2026-12-10 16:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Praxis ERP",
+ "name": "procurement-dashboard",
+ "owner": "Administrator",
+ "page_name": "procurement-dashboard",
+ "roles": [
+  {"role": "System Manager"},
+  {"role": "Purchase Manager"},
+  {"role": "Purchase User"},
+  {"role": "Accounts Manager"},
+  {"role": "Accounts User"},
+  {"role": "Department Manager"},
+  {"role": "Requester"}
+ ],
+ "standard": "Yes",
+ "title": "Procurement Dashboard"
+}

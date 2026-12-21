@@ -1,0 +1,100 @@
+{% extends "templates/web.html" %}
+
+{% block page_content %}
+<style>
+.pa{max-width:480px;margin:0 auto;font-family:inherit;color:#1B2430}
+.pa-top{display:flex;justify-content:space-between;align-items:center;padding:14px 0}
+.pa-top h1{font-size:22px;font-weight:700;margin:0}
+.pa-pill{padding:4px 12px;border-radius:999px;background:#FEF3C7;color:#92400E;font-size:13px;font-weight:600}
+.pa-tabs{display:flex;gap:8px;margin-bottom:12px}
+.pa-tabs button{padding:8px 16px;border-radius:999px;border:1px solid #D3D8E0;background:#fff;font-size:13px;font-weight:500;min-height:40px}
+.pa-tabs button.on{background:#1F5FBF;border-color:#1F5FBF;color:#fff;font-weight:600}
+.pa-card{background:#fff;border:1px solid #E3E6EB;border-radius:12px;padding:14px;margin-bottom:12px}
+.pa-meta{display:flex;justify-content:space-between;font-size:12px;color:#5B6675}
+.pa-what{font-size:16px;font-weight:600;margin:6px 0 4px}
+.pa-by{font-size:13px;color:#5B6675}
+.pa-amt{font-size:18px;font-weight:700;margin:8px 0}
+.pa-btns{display:flex;gap:10px}
+.pa-btns button{flex:1;min-height:44px;border-radius:8px;border:1px solid #D3D8E0;background:#fff;font-size:14px;font-weight:600}
+.pa-btns .ok{background:#1F5FBF;border-color:#1F5FBF;color:#fff}
+.pa-btns .no{color:#B91C1C}
+.pa-empty{text-align:center;color:#5B6675;font-size:14px;padding:30px 0}
+</style>
+<div class="pa">
+	<div class="pa-top"><h1>Approvals</h1><span class="pa-pill" id="pa-count"></span></div>
+	<div class="pa-tabs">
+		<button class="on" data-tab="waiting">Waiting</button>
+		<button data-tab="approved">Approved</button>
+		<button data-tab="rejected">Rejected</button>
+	</div>
+	<div id="pa-list"></div>
+</div>
+{% endblock %}
+
+{% block script %}
+<script>
+(function () {
+	var tab = "waiting";
+	var list = document.getElementById("pa-list");
+	function esc(s) {
+		return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+			return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+		});
+	}
+	function money(n) {
+		n = Number(n || 0);
+		return n >= 100000 ? "₹" + (n / 100000).toFixed(2) + " L" : "₹" + Math.round(n).toLocaleString("en-IN");
+	}
+	function load() {
+		frappe.call({
+			method: "praxiserp.api.get_approvals",
+			args: { tab: tab },
+			callback: function (r) {
+				var d = r.message || { rows: [], waiting_total: 0 };
+				document.getElementById("pa-count").textContent = d.waiting_total + " waiting";
+				if (!d.rows.length) {
+					list.innerHTML = '<div class="pa-empty">Nothing here.</div>';
+					return;
+				}
+				list.innerHTML = d.rows.map(function (r) {
+					var btns = tab === "waiting"
+						? '<div class="pa-btns"><button class="no" data-act="Reject" data-name="' + esc(r.name) + '">Reject</button>' +
+						  '<button class="ok" data-act="Approve" data-name="' + esc(r.name) + '">Approve</button></div>'
+						: "";
+					return '<div class="pa-card"><div class="pa-meta"><b>' + esc(r.name) + "</b><span>" +
+						(tab === "waiting" ? "Waiting " + r.age + " days" : esc(r.state)) + "</span></div>" +
+						'<div class="pa-what">' + esc(r.what) + '</div><div class="pa-by">' + esc(r.by) +
+						(r.dept ? ", " + esc(r.dept) : "") + '</div><div class="pa-amt">' + esc(money(r.amount)) + "</div>" + btns + "</div>";
+				}).join("");
+			}
+		});
+	}
+	function act(name, action, reason) {
+		frappe.call({
+			method: "praxiserp.api.act",
+			args: { name: name, action: action, reason: reason || null },
+			callback: load
+		});
+	}
+	document.querySelector(".pa-tabs").addEventListener("click", function (ev) {
+		var b = ev.target.closest("button");
+		if (!b) return;
+		tab = b.dataset.tab;
+		this.querySelectorAll("button").forEach(function (x) { x.classList.toggle("on", x === b); });
+		load();
+	});
+	list.addEventListener("click", function (ev) {
+		var b = ev.target.closest("button[data-act]");
+		if (!b) return;
+		if (b.dataset.act === "Reject") {
+			var why = window.prompt("Reason for rejection");
+			if (!why) return;
+			act(b.dataset.name, "Reject", why);
+		} else {
+			act(b.dataset.name, "Approve");
+		}
+	});
+	load();
+})();
+</script>
+{% endblock %}

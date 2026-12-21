@@ -1,0 +1,108 @@
+/* Praxis ERP - branded sign-in page. Scoped to /login only. */
+body[data-path="login"] {
+	--px-red: #c8102e;
+	--px-red-dark: #a50d26;
+	background: #fff;
+	padding-left: 46%;
+	min-height: 100vh;
+}
+
+/* Left brand panel (pure CSS, so it survives Frappe upgrades) */
+body[data-path="login"]::before {
+	content: "";
+	position: fixed;
+	z-index: 0;
+	left: 0; top: 0; bottom: 0;
+	width: 46%;
+	background:
+		url("/assets/praxiserp/images/praxis-logo-light.png") center 42% / min(68%, 520px) auto no-repeat,
+		radial-gradient(900px 520px at 20% 110%, rgba(200, 16, 46, .38), transparent 60%),
+		radial-gradient(700px 420px at 100% -10%, rgba(255, 255, 255, .06), transparent 55%),
+		#0b0b0d;
+}
+body[data-path="login"]::after {
+	content: "Procurement \00B7  Approvals \00B7  Payments \A One system for every purchase at Praxis.";
+	white-space: pre;
+	position: fixed;
+	z-index: 1;
+	left: 0; bottom: 44px;
+	width: 46%;
+	text-align: center;
+	color: rgba(255, 255, 255, .72);
+	font-size: 14px;
+	line-height: 1.9;
+	letter-spacing: .06em;
+}
+
+body[data-path="login"] .page-content-wrapper,
+body[data-path="login"] main,
+body[data-path="login"] .page_content {
+	position: relative;
+	z-index: 2;
+	background: transparent;
+}
+
+/* The card */
+body[data-path="login"] .page-card {
+	box-shadow: none;
+	border: 0;
+	background: transparent;
+	max-width: 400px;
+}
+body[data-path="login"] .page-card .app-logo { display: none; }
+body[data-path="login"] .page-card-head h4 {
+	font-size: 28px;
+	letter-spacing: -.01em;
+}
+body[data-path="login"] .sign-up-message,
+body[data-path="login"] .web-footer,
+body[data-path="login"] footer { display: none !important; }
+
+/* Inputs */
+body[data-path="login"] .form-control {
+	height: 42px;
+	border-radius: 10px;
+	border: 1px solid #d9d9de;
+	background: #fff;
+	box-shadow: none;
+}
+body[data-path="login"] .form-control:focus {
+	border-color: var(--px-red);
+	box-shadow: 0 0 0 3px rgba(200, 16, 46, .14);
+	outline: 0;
+}
+
+/* Buttons */
+body[data-path="login"] .es-button { height: 42px; border-radius: 10px; font-weight: 600; }
+body[data-path="login"] .es-button[data-variant="solid"] {
+	background: var(--px-red);
+	border-color: var(--px-red);
+	color: #fff;
+}
+body[data-path="login"] .es-button[data-variant="solid"]:hover { background: var(--px-red-dark); border-color: var(--px-red-dark); }
+body[data-path="login"] .btn-login-option {
+	background: #fff;
+	border: 1px solid #d9d9de;
+	color: #1b1b1f;
+}
+body[data-path="login"] .btn-login-option:hover { border-color: #b9b9c2; background: #f7f7f8; }
+body[data-path="login"] .btn-login-option img,
+body[data-path="login"] .btn-login-option svg { height: 18px; width: 18px; margin-right: 8px; vertical-align: -3px; }
+body[data-path="login"] .page-card-body a { color: #6b6b75; }
+body[data-path="login"] .page-card-body a:hover { color: var(--px-red); }
+
+/* Phones and narrow windows: brand panel becomes a top band */
+@media (max-width: 900px) {
+	body[data-path="login"] { padding-left: 0; }
+	body[data-path="login"]::before {
+		position: static;
+		display: block;
+		width: 100%;
+		height: 150px;
+		background:
+			url("/assets/praxiserp/images/praxis-logo-light.png") center / auto 110px no-repeat,
+			radial-gradient(500px 200px at 20% 140%, rgba(200, 16, 46, .4), transparent 60%),
+			#0b0b0d;
+	}
+	body[data-path="login"]::after { display: none; }
+}
